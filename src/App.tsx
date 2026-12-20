@@ -23,6 +23,8 @@ export function App() {
         <Route path="/terms" element={<Legal doc="terms" />} />
         <Route path="/privacy" element={<Legal doc="privacy" />} />
         <Route path="/ai-notice" element={<Legal doc="ai" />} />
+        <Route path="/support" element={<Legal doc="support" />} />
+        <Route path="/delete-account" element={<Legal doc="delete" />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
