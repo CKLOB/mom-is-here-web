@@ -1,33 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { ThemeScope } from './rn';
 import { SLIDES } from './slides';
 import './start.css';
 
-const W = 390;
-const H = 844;
-const MARGIN = 32;
+const SWIPE = 40;
 
 function readIndex() {
   const n = Number(window.location.hash.slice(1));
   return Number.isInteger(n) && n >= 1 && n <= SLIDES.length ? n - 1 : 0;
 }
 
-function useScale() {
-  const calc = () =>
-    Math.min((window.innerHeight - MARGIN * 2) / H, (window.innerWidth - MARGIN * 2) / W);
-  const [scale, setScale] = useState(calc);
-  useEffect(() => {
-    const onResize = () => setScale(calc());
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-  return scale;
-}
-
 export function StartPage() {
   const [index, setIndex] = useState(readIndex);
-  const scale = useScale();
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
+  const go = (d: number) => setIndex((i) => Math.min(SLIDES.length - 1, Math.max(0, i + d)));
 
   useEffect(() => {
     const robots = document.createElement('meta');
@@ -36,14 +24,17 @@ export function StartPage() {
     document.head.appendChild(robots);
     const prevTitle = document.title;
     document.title = '엄마왔다 디자인';
+    const html = document.documentElement.style;
+    const prevOverscroll = html.overscrollBehavior;
+    html.overscrollBehavior = 'none';
     return () => {
       robots.remove();
       document.title = prevTitle;
+      html.overscrollBehavior = prevOverscroll;
     };
   }, []);
 
   useEffect(() => {
-    const go = (d: number) => setIndex((i) => Math.min(SLIDES.length - 1, Math.max(0, i + d)));
     const onKey = (e: KeyboardEvent) => {
       if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) go(1);
       else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) go(-1);
@@ -65,49 +56,45 @@ export function StartPage() {
 
   return (
     <div
+      aria-label={slide.title}
+      onTouchStart={(e) => {
+        const t = e.touches[0];
+        touch.current = { x: t.clientX, y: t.clientY };
+        swiped.current = false;
+      }}
+      onTouchEnd={(e) => {
+        const start = touch.current;
+        touch.current = null;
+        if (!start) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - start.x;
+        const dy = t.clientY - start.y;
+        if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy)) {
+          swiped.current = true;
+          go(dx < 0 ? 1 : -1);
+        }
+      }}
       onClick={(e) => {
-        const next = e.clientX > window.innerWidth / 2 ? 1 : -1;
-        setIndex((i) => Math.min(SLIDES.length - 1, Math.max(0, i + next)));
+        if (swiped.current) {
+          swiped.current = false;
+          return;
+        }
+        go(e.clientX > window.innerWidth / 2 ? 1 : -1);
       }}
       style={{
         position: 'fixed',
         inset: 0,
-        background: '#0b0d10',
+        height: '100dvh',
         display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
         overflow: 'hidden',
         userSelect: 'none',
-        cursor: 'default',
+        WebkitUserSelect: 'none',
+        WebkitTapHighlightColor: 'transparent',
+        touchAction: 'pan-y',
       }}>
-      <div style={{ width: W * scale, height: H * scale }}>
-        <div
-          style={{
-            width: W,
-            height: H,
-            transform: `scale(${scale})`,
-            transformOrigin: 'top left',
-            borderRadius: 44,
-            overflow: 'hidden',
-            boxShadow: '0 0 0 1px rgba(255,255,255,0.08)',
-          }}>
-          <ThemeScope key={slide.id} className="h-full w-full">
-            {slide.render()}
-          </ThemeScope>
-        </div>
-      </div>
-      <div
-        aria-label={slide.title}
-        style={{
-          position: 'fixed',
-          right: 20,
-          bottom: 16,
-          color: 'rgba(255,255,255,0.35)',
-          font: '500 13px/1 system-ui, sans-serif',
-          fontVariantNumeric: 'tabular-nums',
-        }}>
-        {index + 1} / {SLIDES.length}
-      </div>
+      <ThemeScope key={slide.id} className="h-full w-full">
+        {slide.render()}
+      </ThemeScope>
     </div>
   );
 }
