@@ -1,10 +1,12 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 
 import { Layout } from './components/layout';
 import { Home } from './pages/home';
 import { Legal } from './pages/legal';
 import { NotFound } from './pages/not-found';
+
+const StartPage = lazy(() => import('./start/start-page').then((m) => ({ default: m.StartPage })));
 
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -14,7 +16,7 @@ function ScrollTop() {
   return null;
 }
 
-export function App() {
+function Site() {
   return (
     <Layout>
       <ScrollTop />
@@ -28,5 +30,21 @@ export function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
+  );
+}
+
+export function App() {
+  return (
+    <Routes>
+      <Route
+        path="/start"
+        element={
+          <Suspense fallback={null}>
+            <StartPage />
+          </Suspense>
+        }
+      />
+      <Route path="*" element={<Site />} />
+    </Routes>
   );
 }
