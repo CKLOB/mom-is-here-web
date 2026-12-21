@@ -1,16 +1,14 @@
-import type { ReactNode } from 'react';
+import { ALL_TERMS, AuthScreen, NotFoundScreen, REQUIRED_TERMS } from '../screens/auth';
+import { DRAFT, LoginScreen, OnboardingStep } from '../screens/onboarding';
+import { InviteSheet, PermissionSheet } from '../screens/sheets';
 
-import { ALL_TERMS, AuthScreen, NotFoundScreen, REQUIRED_TERMS } from './screens/auth';
-import { DRAFT, LoginScreen, OnboardingStep } from './screens/onboarding';
-import { InviteSheet, PermissionSheet } from './screens/sheets';
-
-export type Slide = { id: string; title: string; render: () => ReactNode };
+import type { Slide } from './types';
 
 const INVITE_LINK = 'https://mom-is-here-web.vercel.app/invite/K7Q2M9XA?type=parent';
 const FRIEND_LINK = 'https://mom-is-here-web.vercel.app/invite/P4N8W2LE?type=friend';
 const NAMED = { ...DRAFT, name: '지민' };
 
-export const SLIDES: Slide[] = [
+export const START_SLIDES: Slide[] = [
   { id: 'login', title: '로그인 첫 화면', render: () => <LoginScreen /> },
   {
     id: 'terms-none',

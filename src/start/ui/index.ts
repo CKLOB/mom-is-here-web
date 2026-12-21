@@ -7,3 +7,4 @@ export * from './illust';
 export * from './layout';
 export * from './overlay';
 export * from './states';
+export * from './extra';
