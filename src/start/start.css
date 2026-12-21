@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'SUIT-Medium';
+  src: url('./assets/fonts/SUIT-Medium.ttf') format('truetype');
+  font-display: block;
+}
+@font-face {
+  font-family: 'SUIT-SemiBold';
+  src: url('./assets/fonts/SUIT-SemiBold.ttf') format('truetype');
+  font-display: block;
+}
+@font-face {
+  font-family: 'SUIT-Bold';
+  src: url('./assets/fonts/SUIT-Bold.ttf') format('truetype');
+  font-display: block;
+}
+@font-face {
+  font-family: 'SUIT-ExtraBold';
+  src: url('./assets/fonts/SUIT-ExtraBold.ttf') format('truetype');
+  font-display: block;
+}
+@font-face {
+  font-family: 'SUIT-Heavy';
+  src: url('./assets/fonts/SUIT-Heavy.ttf') format('truetype');
+  font-display: block;
+}
+
+:where(.ds-root),
+:where(.ds-root *) {
+  box-sizing: border-box;
+}
+
+:where(.ds-root .v) {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: stretch;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0 solid currentColor;
+}
+
+:where(.ds-root .t) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0 solid currentColor;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+:where(.ds-root .t .t) {
+  display: inline;
+}
+
+.ds-root .t.clamp-1 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ds-root .t.clamp-n {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+:where(.ds-root img) {
+  display: block;
+}
+
+:where(.ds-root svg) {
+  display: block;
+  flex-shrink: 0;
+}
+
+.ds-scroll {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.ds-scroll::-webkit-scrollbar {
+  display: none;
+}
