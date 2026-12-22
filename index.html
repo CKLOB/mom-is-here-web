@@ -1,17 +1,400 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="혼자 살아도, 모든 것을 혼자 감당할 필요는 없으니까. 엄마왔다는 독립생활을 돕는 AI 생활 도우미예요." />
-    <meta property="og:title" content="엄마왔다" />
-    <meta property="og:description" content="혼자 살아도, 모든 것을 혼자 감당할 필요는 없으니까." />
-    <meta property="og:image" content="/mascot.png" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <title>엄마왔다</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>엄마왔다</title>
+<meta name="description" content="혼자 살아도, 모든 것을 혼자 감당할 필요는 없으니까. 엄마왔다는 독립생활을 돕는 AI 생활 도우미예요.">
+<meta property="og:title" content="엄마왔다">
+<meta property="og:description" content="혼자 살아도, 모든 것을 혼자 감당할 필요는 없으니까.">
+<meta property="og:image" content="/mascot.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{
+  --paper:#f6f8fc;--ink:#121a33;--ink-soft:#4a5674;--ink-faint:#8d97b0;--line:#e1e7f2;
+  --blue:#3182f6;--blue-deep:#1b64da;--pink:#bcd4ff;--peach:#e8f0ff;--night:#0e1d4a;
+  --spring:cubic-bezier(.3,1.6,.5,1);--expo:cubic-bezier(.16,1,.3,1);--out:cubic-bezier(.22,1,.36,1);
+  --edge:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  word-break:keep-all;letter-spacing:-.02em;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--edge);transition:background .4s,backdrop-filter .4s}
+.hd.is-scrolled{background:rgba(246,248,252,.72);backdrop-filter:blur(14px)}
+.hd.is-dark{background:rgba(14,29,74,.6);color:#fff}
+.hd.is-dark nav{color:rgba(255,255,255,.7)}
+.hd.is-dark nav a:hover{color:#fff}
+.hd.is-dark .btn{background:#fff;color:var(--ink)}
+.hd,.hd nav,.hd .btn{transition:background .4s,color .4s,backdrop-filter .4s}
+.logo{display:flex;gap:8px;align-items:center;font-weight:800;font-size:17px;letter-spacing:-.04em}
+.logo img{width:30px;height:30px}
+.hd nav{display:flex;gap:28px;font-size:15px;font-weight:600;color:var(--ink-soft)}
+.hd nav a{position:relative}
+.hd nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--out)}
+.hd nav a:hover{color:var(--ink)}
+.hd nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;transition:box-shadow .4s var(--expo)}
+/* hover: blue fill grows from the cursor position */
+.btn::before{content:"";position:absolute;z-index:-1;left:var(--mx,50%);top:var(--my,50%);width:260%;aspect-ratio:1;border-radius:50%;background:var(--blue-deep);transform:translate(-50%,-50%) scale(0);transition:transform .7s var(--expo)}
+.btn:hover::before{transform:translate(-50%,-50%) scale(1)}
+.btn:hover{box-shadow:0 16px 36px rgba(49,130,246,.35)}
+.btn.sm{padding:9px 16px;font-size:14px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:24px;padding:110px var(--edge) 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 1px 1px,rgba(18,26,51,.09) 1px,transparent 0) 0 0/28px 28px;
+  -webkit-mask-image:radial-gradient(70% 70% at 70% 50%,#000,transparent);mask-image:radial-gradient(70% 70% at 70% 50%,#000,transparent)}
+.eyebrow{clip-path:inset(0 0 0 0);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--blue);margin-bottom:22px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.title{font-size:clamp(42px,6vw,88px);line-height:1.1;font-weight:800;letter-spacing:-.05em}
+.title em{font-style:normal;color:var(--blue);position:relative;white-space:nowrap}
+.title .ch{display:inline-block;will-change:transform}
+.doodle{position:absolute;left:-2%;bottom:-.18em;width:104%;height:.32em;color:var(--pink);z-index:-1;overflow:visible;animation:boil .32s steps(2) infinite}
+@keyframes boil{0%{transform:rotate(-.6deg)}50%{transform:rotate(.5deg) translateY(-1px)}}
+.lead{margin-top:28px;font-size:clamp(16px,1.3vw,19px);line-height:1.75;color:var(--ink-soft);max-width:440px}
+.ctas{display:flex;gap:12px;align-items:center;margin-top:38px;flex-wrap:wrap}
+.store{font-size:14px;color:var(--ink-faint);font-weight:600}
+.mom{position:relative;justify-self:center;width:min(520px,42vw);aspect-ratio:1;transform-style:preserve-3d}
+.mom .disc{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,var(--pink) 70%)}
+.mom .orbit{position:absolute;inset:-6%;border-radius:50%;border:1.5px dashed rgba(49,130,246,.25);animation:spin 50s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.mom img.char{position:absolute;inset:4%;width:92%;filter:drop-shadow(0 24px 30px rgba(18,26,51,.16));animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -12px}}
+.say{position:absolute;background:#fff;border-radius:20px 20px 20px 6px;padding:12px 18px;font-weight:700;font-size:clamp(14px,1.15vw,17px);white-space:nowrap;
+  box-shadow:0 1px 0 var(--line),0 16px 40px rgba(18,26,51,.12);transform-origin:0 100%}
+.say.r{border-radius:20px 20px 6px 20px;transform-origin:100% 100%}
+.say.s1{top:8%;left:-10%}.say.s3{bottom:6%;left:-4%;background:var(--blue);color:#fff}
+.dots{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.dots i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:dot 1s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.25;transform:none}50%{opacity:1;transform:translateY(-3px)}}
+.hint{position:absolute;bottom:28px;left:50%;translate:-50%;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--ink-faint)}
+.hint span{display:inline-block;animation:hint 1.8s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(6px)}}
+
+/* loader: paper curtain wipes up after the mascot pops (hidden without JS motion; CSS failsafe after 3.5s) */
+.loader{display:none}
+.motion .loader{position:fixed;inset:0;z-index:200;background:var(--paper);display:grid;place-items:center;animation:loaderSafe 0s 3.5s forwards}
+@keyframes loaderSafe{to{visibility:hidden}}
+.loader .lm{display:grid;justify-items:center;gap:14px}
+.loader img{width:110px}
+.loader b{font-size:22px;letter-spacing:-.04em;overflow:hidden;display:block}
+.loader b span{display:inline-block}
+/* text reveal: lines are masks, chars rise inside them */
+.split .line{display:block;overflow:hidden;padding-bottom:.25em;margin-bottom:-.25em}
+/* statement: words light up with scroll */
+.statement{position:relative;padding:150px var(--edge) 170px;max-width:1240px}
+.statement p{font-size:clamp(30px,4.2vw,62px);line-height:1.32;font-weight:800;letter-spacing:-.045em}
+.statement .w{opacity:.13}
+.statement b{color:var(--blue)}
+
+/* marquee */
+.ribbons{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq{overflow:hidden;padding:26px 0;white-space:nowrap;border-block:1px solid var(--line)}
+.mq .track{display:inline-flex;will-change:transform}
+.mq span{font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.03em;color:var(--ink-soft);margin-right:36px;display:inline-flex;align-items:center;gap:36px}
+.mq span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);opacity:.5}
+/* outline text: fill with bg + stroke painted under it, hides overlapping contours inside Korean glyphs */
+
+/* day (pinned) */
+.day{position:relative;height:100vh;overflow:hidden;background:var(--paper);color:var(--ink)}
+.day-in{height:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:90px var(--edge) 50px}
+.clock{font-size:14px;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:10px;margin-bottom:22px;color:var(--blue)}
+.clock b{font-variant-numeric:tabular-nums;font-size:15px}
+.steps{position:relative;min-height:300px}
+.step{position:absolute;inset:0 0 auto}
+.step h2{font-size:clamp(34px,4vw,58px);line-height:1.15;font-weight:800;letter-spacing:-.045em}
+.step p{margin-top:20px;font-size:17px;line-height:1.75;opacity:.7;max-width:420px}
+.prog{display:flex;gap:8px;margin-top:280px;max-width:300px}
+.prog i{flex:1;height:4px;border-radius:4px;background:rgba(127,127,127,.22);overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:currentColor}
+.phone{justify-self:center;width:min(340px,80vw);aspect-ratio:9/18.5;border-radius:46px;background:#111;padding:11px;box-shadow:0 40px 80px rgba(14,29,74,.28);position:relative}
+.screen{position:absolute;inset:11px;border-radius:36px;background:#fff;overflow:hidden;padding:52px 18px 18px;color:var(--ink)}
+.screen::before{content:"";position:absolute;top:12px;left:50%;width:92px;height:26px;border-radius:20px;background:#111;translate:-50%}
+.screen h4{margin:0 0 4px;font-size:22px;letter-spacing:-.04em}
+.screen .sub{font-size:13px;color:var(--ink-faint);margin-bottom:18px}
+.todo{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:#eef3fb;margin-bottom:8px;font-weight:600;font-size:15px}
+.todo .box{width:24px;height:24px;border-radius:8px;border:2px solid #c9d3e6;flex:none;display:grid;place-items:center;background:#fff}
+.todo .box svg{width:14px;opacity:0;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.todo.done .box{background:var(--blue);border-color:var(--blue)}
+.todo.done .box svg{opacity:1}
+.todo.done .t{color:var(--ink-faint);text-decoration:line-through}
+.todo small{margin-left:auto;font-size:12px;color:var(--ink-faint)}
+.fridge{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.fridge span{background:#eef3fb;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.rec{border-radius:18px;padding:16px;margin-bottom:10px;background:var(--peach)}
+.rec:nth-of-type(2){background:#e9efff}
+.rec b{display:block;font-size:17px}
+.rec small{font-size:13px;color:var(--ink-soft)}
+.rec .tag{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;background:#fff;border-radius:8px;padding:4px 8px}
+.chat{display:flex;flex-direction:column;gap:8px}
+.chat .me{align-self:flex-end;background:var(--blue);color:#fff;border-radius:18px 18px 6px 18px;padding:10px 14px;font-size:14px;max-width:80%}
+.chat .ai{display:flex;gap:8px;align-items:flex-end;max-width:88%}
+.chat .ai img{width:30px;height:30px;border-radius:50%;background:var(--pink);flex:none}
+.chat .ai p{background:#eef2fa;border-radius:18px 18px 18px 6px;padding:10px 14px;font-size:14px}
+.screens>.screen:not(:first-child){opacity:0}
+.tabbar{position:absolute;left:11px;right:11px;bottom:11px;height:74px;border-radius:0 0 36px 36px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1px solid #e6ecf6;display:flex;justify-content:space-around;align-items:flex-start;padding-top:12px;z-index:2}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#a3adc4;transition:color .3s}
+.tabbar span i{width:22px;height:22px;border-radius:7px;background:currentColor;opacity:.35;transition:opacity .3s,transform .4s var(--spring)}
+.tabbar span.on{color:var(--blue)}
+.tabbar span.on i{opacity:1;transform:scale(1.1)}
+
+/* big word */
+.word{overflow:hidden;padding:80px 0 20px}
+.word div{font-size:clamp(80px,15vw,240px);font-weight:900;letter-spacing:-.06em;white-space:nowrap;line-height:1;color:var(--paper);-webkit-text-stroke:4px #c9d6f7;paint-order:stroke fill}
+.word div b{color:var(--ink);-webkit-text-stroke:0}
+
+/* features: 3D card deck */
+.feat{position:relative;padding:120px var(--edge) 120px;overflow:hidden}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:56px;flex-wrap:wrap;position:relative;z-index:2}
+.sec-h h2{font-size:clamp(32px,3.8vw,56px);line-height:1.18;font-weight:800;letter-spacing:-.045em}
+.sec-h p{color:var(--ink-soft);max-width:340px}
+.sec-h .tip{display:inline-flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;font-weight:700;color:var(--blue)}
+.sec-h .tip i{width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:10px;animation:tap 1.6s ease-in-out infinite}
+@keyframes tap{50%{transform:scale(.8)}}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;perspective:1600px}
+.card{position:relative;height:340px;cursor:pointer;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
+.tilt,.flip{position:absolute;inset:0;transform-style:preserve-3d}
+.flip{transition:transform .9s var(--spring)}
+.card.flipped .flip{transform:rotateY(180deg)}
+.front,.back{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d;padding:26px 24px}
+.front{background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 24px 50px -20px rgba(18,26,51,.28)}
+.front::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.7),transparent 45%);pointer-events:none}
+.front::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.75),transparent 45%);mix-blend-mode:soft-light}
+.card:hover .front::after{opacity:1}
+.front .n{position:relative;font-size:13px;font-weight:800;color:rgba(18,26,51,.45);transform:translateZ(20px);display:block}
+.front .icon{position:absolute;top:58px;left:50%;width:132px;height:132px;margin-left:-66px;transform:translateZ(70px);pointer-events:none}
+.front .icon img{width:100%;height:100%;filter:drop-shadow(0 10px 10px rgba(18,26,51,.12));animation:hover3d 5s ease-in-out infinite}
+.card:nth-child(2n) .icon img{animation-delay:-1.6s}.card:nth-child(3n) .icon img{animation-delay:-3.1s}
+@keyframes hover3d{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+.front .txt{position:absolute;left:24px;right:24px;bottom:24px;transform:translateZ(36px)}
+.front h3{font-size:22px;letter-spacing:-.04em;margin-bottom:6px}
+.front p{color:rgba(18,26,51,.62);font-size:14px;line-height:1.6}
+.back{transform:rotateY(180deg);background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 50px -20px rgba(18,26,51,.4)}
+.back .who{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:rgba(255,255,255,.6)}
+.back .who img{width:40px;height:40px;border-radius:50%;background:var(--c)}
+.back q{font-size:20px;line-height:1.5;font-weight:700;letter-spacing:-.03em;quotes:"“" "”"}
+.back small{font-size:12px;color:rgba(255,255,255,.45)}
+/* desktop: absolute stage, cards placed by GSAP */
+.feat.is-3d{height:100vh;padding-top:96px;padding-bottom:0}
+.feat.is-3d .deck{display:block;position:absolute;inset:0;top:0}
+/* stage stays flat (no preserve-3d) so cards never slice through each other; each card has its own perspective */
+.feat.is-3d .stage{position:absolute;inset:0}
+.feat.is-3d .card{position:absolute;left:50%;top:58%;width:240px;margin:-170px 0 0 -120px}
+
+/* voice panel */
+.panel{position:relative;z-index:2;margin:0 clamp(0px,1.4vw,20px);border-radius:40px;background:var(--night);color:#fff;padding:clamp(80px,12vh,140px) var(--edge);display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;overflow:hidden}
+.panel .eyebrow{color:var(--pink)}
+.panel .eyebrow i{background:var(--pink)}
+.panel h2{font-size:clamp(34px,4vw,60px);line-height:1.15;font-weight:800;letter-spacing:-.045em}
+.panel h2 em{font-style:normal;color:var(--pink)}
+.panel p{margin-top:22px;opacity:.65;font-size:17px;line-height:1.75;max-width:440px}
+.call{justify-self:center;text-align:center;width:100%;max-width:420px}
+.avatar{position:relative;width:150px;height:150px;margin:0 auto 28px}
+.avatar img{position:relative;z-index:2;width:100%;height:100%;border-radius:50%;background:var(--pink)}
+.avatar i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--pink);animation:ring 2.4s var(--out) infinite}
+.avatar i:nth-child(2){animation-delay:.8s}.avatar i:nth-child(3){animation-delay:1.6s}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.9);opacity:0}}
+.call .who{font-size:20px;font-weight:800}
+.call .time{font-size:14px;opacity:.5;font-variant-numeric:tabular-nums}
+.wave{display:flex;gap:5px;align-items:center;justify-content:center;height:60px;margin:28px 0}
+.wave i{width:5px;border-radius:5px;background:var(--pink);height:20%;animation:w 1s ease-in-out infinite alternate}
+@keyframes w{to{height:100%}}
+.quote{font-size:17px;line-height:1.7;opacity:.85}
+.panel .glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(246,207,220,.18),transparent 60%);right:-200px;top:-200px;pointer-events:none}
+
+/* outro */
+.outro{position:relative;text-align:center;padding:180px var(--edge) 160px;overflow:hidden}
+.outro .ring2{position:absolute;left:50%;bottom:-60vh;width:min(1200px,140vw);aspect-ratio:1;border-radius:50%;translate:-50%;border:1px solid rgba(49,130,246,.18);background:radial-gradient(circle,#fff,transparent 62%);z-index:-1}
+.orbit3d{position:relative;width:min(620px,92vw);height:240px;margin:0 auto 24px}
+.o-mom{position:absolute;left:50%;top:50%;width:160px;margin:-80px 0 0 -80px;z-index:5;filter:drop-shadow(0 20px 24px rgba(18,26,51,.18))}
+.o-ic{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px}
+.o-ic img{width:100%;height:100%;filter:drop-shadow(0 8px 8px rgba(18,26,51,.12))}
+.outro h2{font-size:clamp(36px,5vw,72px);line-height:1.12;font-weight:800;letter-spacing:-.05em}
+.outro p{margin:22px auto 0;color:var(--ink-soft);max-width:460px}
+.outro .ctas{justify-content:center}
+.notice{max-width:640px;margin:72px auto 0;font-size:14px;color:var(--ink-faint);border-top:1px solid var(--line);padding-top:24px}
+.ft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px var(--edge) 36px;font-size:13px;color:var(--ink-faint);border-top:1px solid var(--line)}
+.ft nav{display:flex;gap:20px;flex-wrap:wrap}
+.ft a:hover{color:var(--ink)}
+
+@media (max-width:860px){
+  .hd nav{display:none}
+  .hero,.day-in,.panel{grid-template-columns:1fr}
+  .mom{width:min(380px,82vw);order:-1;margin-top:20px}
+  .say.s1{left:0}
+  .day-in{gap:20px;padding-top:80px}
+  .steps{min-height:110px}.step p{display:none}.prog{margin-top:110px}
+  .phone{width:min(200px,50vw)}.screen{padding-top:44px}.tabbar{height:60px}
+}
+/* custom cursor (fine pointers only) */
+.cur,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:100;border-radius:50%;translate:-50% -50%;opacity:0;transition:opacity .3s}
+body.has-cur .cur,body.has-cur .cur-ring{opacity:1}
+.cur{width:8px;height:8px;background:#fff;mix-blend-mode:difference}
+.cur-ring{width:40px;height:40px;border:1.5px solid #fff;mix-blend-mode:difference;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;
+  transition:opacity .3s,width .45s var(--spring),height .45s var(--spring),background .3s,border-color .3s}
+.cur-ring span{opacity:0;transition:opacity .2s}
+.cur-ring.is-link{width:66px;height:66px;background:#fff}
+.cur-ring.is-card{width:84px;height:84px;background:var(--blue);border-color:var(--blue);mix-blend-mode:normal}
+.cur-ring.is-card span{opacity:1}
+@media (pointer:coarse){.cur,.cur-ring{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+
+<div class="loader" aria-hidden="true"><div class="lm"><img src="/mascot.png" alt=""><b><span>엄마왔다</span></b></div></div>
+
+<header class="hd">
+  <a class="logo" href="/"><img src="/mascot.png" alt="">엄마왔다</a>
+  <nav><a href="#day">하루</a><a href="#feat">기능</a><a href="#voice">목소리</a><a href="/support">고객 지원</a></nav>
+  <a class="btn sm magnet" href="#outro">출시 알림 받기</a>
+</header>
+
+<section class="hero">
+  <div class="copy">
+    <span class="eyebrow"><i></i>1인 가구를 위한 AI 생활 도우미</span>
+    <h1 class="title split">혼자 살아도,<br>모든 걸 혼자<br><em>감당하지 않게.<svg class="doodle" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C 60 4, 120 18, 180 9 S 270 6, 297 12" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg></em></h1>
+    <p class="lead fade">오늘 할 일부터 저녁 메뉴, 빨래하다 막히는 순간까지.<br>엄마왔다가 곁에서 같이 챙겨요.</p>
+    <div class="ctas fade"><a class="btn magnet" href="#outro">출시 알림 받기 →</a><span class="store">App Store · Google Play 출시 준비 중</span></div>
+  </div>
+  <div class="mom">
+    <div class="disc"></div>
+    <img class="char" src="/mascot.png" alt="엄마왔다 캐릭터">
+    <div class="say s1">밥은 먹고 다니니?</div>
+    <div class="say s3">엄마가 알려줄게<span class="dots"><i></i><i></i><i></i></span></div>
+  </div>
+  <div class="hint"><span>SCROLL ↓</span></div>
+</section>
+
+<div class="ribbons">
+<div class="mq"><div class="track">
+  <span>오늘 할 일</span><span>장보기·요리</span><span>엄빠 AI</span><span>가족 연결</span><span>부모님 목소리</span><span>생활 가이드</span>
+  <span>오늘 할 일</span><span>장보기·요리</span><span>엄빠 AI</span><span>가족 연결</span><span>부모님 목소리</span><span>생활 가이드</span>
+</div></div>
+</div>
+
+<section class="statement">
+  <p class="words">혼자 사는 하루는 생각보다 챙길 게 많아요. 분리수거 요일, 냉장고 속 대파, 흰 옷 빨래법까지. 이제 <b>엄마왔다</b>가 같이 챙길게요.</p>
+</section>
+
+<section class="day" id="day">
+  <div class="day-in">
+    <div>
+      <div class="clock">◷ <b class="time">07:30</b><span class="when">아침</span></div>
+      <div class="steps">
+        <div class="step"><h2>아침엔,<br>오늘 할 일만 먼저.</h2><p>집안일 루틴과 일정을 모아서, 오늘 꼭 챙길 것만 골라 보여줘요.</p></div>
+        <div class="step"><h2>저녁엔,<br>냉장고 속 재료로.</h2><p>있는 재료로 만들 요리를 추천하고, 부족한 재료는 장보기 목록에 담아요.</p></div>
+        <div class="step"><h2>막히는 밤엔,<br>엄마한테 물어봐.</h2><p>빨래, 청소, 요리처럼 막히는 순간. 엄빠 AI가 차근차근 알려줘요.</p></div>
+      </div>
+      <div class="prog"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+    <div class="phone"><div class="screens">
+      <div class="screen">
+        <h4>오늘 할 일</h4><div class="sub">12월 21일 월요일 · 3개 남음</div>
+        <div class="todo"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t">분리수거 내놓기</span><small>오전</small></div>
+        <div class="todo"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t">수건 세탁</span><small>3일 만</small></div>
+        <div class="todo"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t">관리비 확인</span><small>D-2</small></div>
+        <div class="todo"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t">화분 물 주기</span><small>주 1회</small></div>
+      </div>
+      <div class="screen">
+        <h4>오늘 뭐 먹지?</h4><div class="sub">냉장고에 있는 재료</div>
+        <div class="fridge"><span>계란 2</span><span>대파</span><span>찬밥</span><span>두부</span><span>김치</span></div>
+        <div class="rec"><b>계란볶음밥</b><small>15분 · 재료 다 있어요</small><br><span class="tag">바로 만들기</span></div>
+        <div class="rec"><b>김치찌개</b><small>25분 · 돼지고기 필요</small><br><span class="tag">+ 장보기에 담기</span></div>
+      </div>
+      <div class="screen">
+        <h4>엄빠 AI</h4><div class="sub">언제든 물어봐</div>
+        <div class="chat">
+          <div class="me">흰 티에 김치국물 묻었어 ㅠ</div>
+          <div class="ai"><img src="/mascot.png" alt=""><p>찬물로 먼저 헹구고, 주방세제 살짝 묻혀서 두드려 봐.</p></div>
+          <div class="ai"><img src="/mascot.png" alt=""><p>뜨거운 물은 안 돼! 얼룩이 더 남아.</p></div>
+          <div class="me">고마워 엄마</div>
+          <div class="ai"><img src="/mascot.png" alt=""><p>그리고 밥은 먹었니?</p></div>
+        </div>
+      </div>
+    </div><div class="tabbar"><span class="on"><i></i>오늘</span><span><i></i>요리</span><span><i></i>엄빠 AI</span><span><i></i>가이드</span></div></div>
+  </div>
+</section>
+
+<div class="word"><div>MOM IS <b>HERE</b> · 엄마왔다 · MOM IS <b>HERE</b></div></div>
+
+<section class="feat" id="feat">
+  <div class="sec-h"><div><h2>엄마가 챙겨 주던 것들,<br>이제 하나의 앱에서.</h2></div><div><p>필요한 것만, 필요할 때. 혼자 사는 하루에 꼭 맞춰 챙겨요.</p><span class="tip"><i>●</i>카드를 눌러 뒤집어 보세요</span></div></div>
+  <div class="deck"><div class="stage">
+    <div class="card" style="--c:#e3edff"><div class="tilt"><div class="flip">
+      <div class="front"><span class="n">01</span><div class="icon"><img src="/icons/calendar.svg" alt=""></div><div class="txt"><h3>오늘 할 일</h3><p>집안일 루틴과 일정을 모아, 오늘 할 일만 먼저.</p></div></div>
+      <div class="back"><div class="who"><img src="/mascot.png" alt="">엄빠 AI</div><q>분리수거는 화·금이야. 오늘 내놓을 차례!</q><small>오늘 할 일 · 알림 예시</small></div>
+    </div></div></div>
+    <div class="card" style="--c:#d4e4ff"><div class="tilt"><div class="flip">
+      <div class="front"><span class="n">02</span><div class="icon"><img src="/icons/pan.svg" alt=""></div><div class="txt"><h3>장보기·요리</h3><p>냉장고 재료로 요리 추천, 부족한 건 목록에.</p></div></div>
+      <div class="back"><div class="who"><img src="/mascot.png" alt="">엄빠 AI</div><q>계란 두 개랑 대파 있네? 계란볶음밥 어때.</q><small>요리 추천 예시</small></div>
+    </div></div></div>
+    <div class="card" style="--c:#eaf1ff"><div class="tilt"><div class="flip">
+      <div class="front"><span class="n">03</span><div class="icon"><img src="/icons/bubble.svg" alt=""></div><div class="txt"><h3>엄빠 AI</h3><p>막히는 순간 물어보면 차근차근. 말로도 돼요.</p></div></div>
+      <div class="back"><div class="who"><img src="/mascot.png" alt="">엄빠 AI</div><q>니트는 뒤집어서 세탁망에 넣고, 찬물로 돌려.</q><small>생활 질문 답변 예시</small></div>
+    </div></div></div>
+    <div class="card" style="--c:#dbe9fd"><div class="tilt"><div class="flip">
+      <div class="front"><span class="n">04</span><div class="icon"><img src="/icons/house.svg" alt=""></div><div class="txt"><h3>가족 연결</h3><p>부모님을 초대해 레시피와 팁을 주고받아요.</p></div></div>
+      <div class="back"><div class="who"><img src="/mascot.png" alt="">엄마가 보낸 레시피</div><q>김치찌개는 꼭 신김치로 해. 그래야 맛있어.</q><small>가족 연결은 선택이에요</small></div>
+    </div></div></div>
+    <div class="card" style="--c:#e5ecfb"><div class="tilt"><div class="flip">
+      <div class="front"><span class="n">05</span><div class="icon"><img src="/icons/mic.svg" alt=""></div><div class="txt"><h3>부모님 목소리</h3><p>직접 동의·등록한 목소리로만 답해요.</p></div></div>
+      <div class="back"><div class="who"><img src="/mascot.png" alt="">부모님 목소리</div><q>밥 꼭 챙겨 먹고, 일찍 자.</q><small>동의한 목소리만 · 언제든 삭제</small></div>
+    </div></div></div>
+    <div class="card" style="--c:#cfe0ff"><div class="tilt"><div class="flip">
+      <div class="front"><span class="n">06</span><div class="icon"><img src="/icons/book.svg" alt=""></div><div class="txt"><h3>생활 가이드</h3><p>세탁, 청소, 분리배출 지식을 한곳에.</p></div></div>
+      <div class="back"><div class="who"><img src="/mascot.png" alt="">생활 가이드</div><q>흰 빨래엔 과탄산소다 한 스푼.</q><small>세탁 가이드 예시</small></div>
+    </div></div></div>
+  </div></div>
+</section>
+
+<section class="panel" id="voice">
+  <div class="glow"></div>
+  <div>
+    <span class="eyebrow"><i></i>부모님 목소리</span>
+    <h2>전화하듯 묻고,<br><em>익숙한 목소리</em>로 듣고.</h2>
+    <p>부모님이 직접 동의하고 등록한 목소리로만 답변을 들려줘요. 등록한 목소리는 언제든 삭제할 수 있어요.</p>
+  </div>
+  <div class="call">
+    <div class="avatar"><i></i><i></i><i></i><img src="/mascot.png" alt=""></div>
+    <div class="who">엄빠 AI</div><div class="time">통화 중 · <span class="tick">00:00</span></div>
+    <div class="wave"></div>
+    <p class="quote">“니트는 뒤집어서 세탁망에 넣고,<br>울 코스로 찬물에 돌려.”</p>
+  </div>
+</section>
+
+<section class="outro" id="outro">
+  <div class="ring2"></div>
+  <div class="orbit3d">
+    <img class="o-mom" src="/mascot.png" alt="">
+    <span class="o-ic"><img src="/icons/calendar.svg" alt=""></span><span class="o-ic"><img src="/icons/pan.svg" alt=""></span><span class="o-ic"><img src="/icons/bubble.svg" alt=""></span>
+    <span class="o-ic"><img src="/icons/house.svg" alt=""></span><span class="o-ic"><img src="/icons/mic.svg" alt=""></span><span class="o-ic"><img src="/icons/book.svg" alt=""></span>
+  </div>
+  <h2 class="split">이제, 엄마왔다.</h2>
+  <p class="fade">곧 App Store와 Google Play에서 만나요.</p>
+  <div class="ctas fade"><a class="btn magnet" href="#">출시 알림 받기 →</a></div>
+  <p class="notice">엄빠 AI는 AI예요. 실제 부모님을 대신하지 않고, 틀릴 수 있어요. 건강·응급 상황은 119나 전문 기관에 먼저 연락해 주세요.</p>
+</section>
+
+<footer class="ft">
+  <nav><a href="/terms">이용약관</a><a href="/privacy">개인정보처리방침</a><a href="/ai-notice">AI 안내</a><a href="/support">고객 지원</a><a href="/delete-account">계정 삭제</a></nav>
+  <span>© 2026 CKLOB</span>
+</footer>
+
+<div class="cur"></div><div class="cur-ring"><span>뒤집기</span></div>
+
+<script type="module" src="/src/landing/main.js"></script>
+</body>
 </html>
