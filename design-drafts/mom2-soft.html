@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>시안 F · 소프트 컬러</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&display=swap"><style>
+body{margin:0}
+.f{--cream:#fffaf4;--pink:#fbe3ea;--pinkDeep:#e7a9bd;--blue:#3567d6;--ink:#2b2624;--sub:#857a74;--line:#efe6dd;
+  background:var(--cream);color:var(--ink);border-radius:var(--radius,12px);overflow:hidden;
+  font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;line-height:1.65;letter-spacing:-.02em}
+.f *{box-sizing:border-box}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;font-size:14px}
+.nav b{font-size:17px}.nav span{color:var(--sub)}
+.hero{margin:0 24px;background:var(--pink);border-radius:32px;display:grid;grid-template-columns:1.2fr 1fr;align-items:end;overflow:hidden;padding:64px 0 0 56px}
+.hero .txt{padding-bottom:64px}
+h1{font-size:44px;line-height:1.32;margin:0;font-weight:800}
+.lead{color:#7a5f68;margin:18px 0 30px;font-size:17px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;opacity:.85}
+.btn.l{background:#fff;color:var(--ink)}
+.hero img{width:100%;max-width:340px;display:block;justify-self:center}
+.intro{text-align:center;padding:96px 40px 40px}
+.intro h2{font-size:30px;margin:0 0 10px}
+.intro p{color:var(--sub);margin:0}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 40px;padding:40px 72px 96px}
+.ft svg{width:28px;height:28px;stroke:var(--blue);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ft h3{margin:14px 0 6px;font-size:17px}
+.ft p{margin:0;color:var(--sub);font-size:14px}
+.band{margin:0 24px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 36px;display:flex;gap:20px;align-items:center}
+.band .dot{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pink);display:grid;place-items:center}
+.band .dot svg{width:22px;stroke:var(--pinkDeep);fill:none;stroke-width:2;stroke-linecap:round}
+.band b{display:block;margin-bottom:2px}.band p{margin:0;color:var(--sub);font-size:14px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:48px 40px 36px;font-size:12px;color:var(--sub)}
+.foot nav span+span{margin-left:16px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:40px 28px 0}.hero .txt{padding-bottom:8px}h1{font-size:32px}.feats{grid-template-columns:1fr;padding:24px 32px 64px}}
+</style></head><body>
+<div class="f">
+  <div class="nav"><b>엄마왔다</b><span>고객 지원</span></div>
+  <section class="hero">
+    <div class="txt">
+      <h1>혼자 살아도,<br>모든 걸 혼자<br>감당할 필요는 없으니까</h1>
+      <p class="lead">독립생활의 일상을 챙겨 주는<br>AI 생활 도우미, 엄마왔다예요.</p>
+      <div class="btns"><span class="btn">App Store 출시 준비 중</span><span class="btn l">Google Play 출시 준비 중</span></div>
+    </div>
+    <img src="../public/mascot.png" alt="엄마왔다 캐릭터">
+  </section>
+
+  <section class="intro"><h2>엄마가 챙겨 주던 것들</h2><p>이제는 엄마왔다가 같이 챙길게요.</p></section>
+
+  <section class="feats">
+    <div class="ft"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>오늘 할 일</h3><p>집안일 루틴과 일정을 모아서, 오늘 해야 할 일만 먼저 보여줘요.</p></div>
+    <div class="ft"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.5 11h-11z"/><path d="M9 8a3 3 0 016 0"/></svg><h3>장보기·요리</h3><p>냉장고 재료로 만들 요리를 추천하고, 부족한 재료는 목록에 담아요.</p></div>
+    <div class="ft"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H10l-4 4v-4H5z"/></svg><h3>엄빠 AI</h3><p>막히는 순간 물어보면 차근차근 알려줘요. 전화처럼 말로도 돼요.</p></div>
+    <div class="ft"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.3"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M15 15c2.5-.6 4.6.8 5.3 3.5"/></svg><h3>가족 연결</h3><p>부모님을 초대해 레시피와 생활 팁을 주고받아요. 연결은 선택이에요.</p></div>
+    <div class="ft"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0012 0M12 17.5v3"/></svg><h3>부모님 목소리</h3><p>직접 동의하고 등록한 목소리로만 답해요. 언제든 삭제할 수 있어요.</p></div>
+    <div class="ft"><svg viewBox="0 0 24 24"><path d="M4 5.5c3-1 5.5-.5 8 1 2.5-1.5 5-2 8-1V19c-3-1-5.5-.5-8 1-2.5-1.5-5-2-8-1z"/><path d="M12 6.5V20"/></svg><h3>생활 가이드</h3><p>세탁, 청소, 쓰레기 배출 같은 생활 지식을 한곳에 모았어요.</p></div>
+  </section>
+
+  <div class="band"><span class="dot"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 16.5v.5"/></svg></span><div><b>알아 두세요</b><p>엄빠 AI는 AI예요. 실제 부모님을 대신하지 않고, 틀릴 수 있어요. 건강·응급 상황은 119나 전문 기관에 먼저 연락해 주세요.</p></div></div>
+  <div class="foot"><nav><span>이용약관</span><span>개인정보처리방침</span><span>AI 안내</span><span>계정 삭제</span></nav><span>© 2026 CKLOB</span></div>
+</div>
+</body></html>

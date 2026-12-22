@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>시안 A · 따뜻한 부엌</title>
+<style>
+body{margin:0}
+.a{--cream:#fff7ee;--peach:#ffd9c2;--pink:#f4b8d4;--apron:#2f6fe4;--ink:#3a2a22;--soft:#8a7468;
+  background:var(--cream);color:var(--ink);border-radius:var(--radius,16px);overflow:hidden;
+  font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;line-height:1.6}
+.a *{box-sizing:border-box}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
+.brand img{width:32px;height:32px;border-radius:50%;background:#fff}
+.nav a{font-size:14px;color:var(--soft);margin-left:20px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:32px 32px 56px;position:relative}
+.tag{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+h1{font-size:44px;line-height:1.25;margin:16px 0;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--peach) 60%)}
+.lead{color:var(--soft);font-size:17px;margin:0 0 28px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);border-radius:14px;padding:12px 20px;font-weight:700;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.btn.p{background:var(--apron);color:#fff}
+.stage{position:relative;aspect-ratio:1;max-width:340px;justify-self:center;width:100%}
+.blob{position:absolute;inset:8%;background:var(--pink);border-radius:46% 54% 42% 58%/55% 45% 55% 45%}
+.stage img{position:absolute;inset:0;width:100%;filter:drop-shadow(0 10px 0 rgba(58,42,34,.12))}
+.bubble{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.b1{top:2%;left:-14%}.b2{bottom:10%;right:-8%;background:var(--peach)}
+.wave{height:28px;background:radial-gradient(circle at 14px -4px,transparent 16px,#fff 17px) repeat-x;background-size:28px 28px}
+.feat{background:#fff;padding:48px 32px}
+.feat h2{font-size:28px;margin:0 0 6px}
+.feat .sub{color:var(--soft);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c{border:2px solid var(--ink);border-radius:20px;padding:22px;background:var(--cream)}
+.c:nth-child(3n+2){background:#eef4ff}.c:nth-child(3n){background:#fdeef5}
+.ic{width:44px;height:44px;border-radius:12px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.c h3{margin:0 0 4px;font-size:17px}.c p{margin:0;font-size:14px;color:var(--soft)}
+.note{margin:0 32px 40px;margin-top:40px;background:var(--ink);color:#fff;border-radius:20px;padding:22px 26px;display:flex;gap:14px;align-items:flex-start}
+.note b{color:var(--peach)}
+.foot{padding:0 32px 32px;font-size:12px;color:var(--soft)}
+@media(max-width:720px){.hero{grid-template-columns:1fr;text-align:center}.btns{justify-content:center}.grid{grid-template-columns:1fr}h1{font-size:32px}.b1{left:0}.b2{right:0}}
+</style></head><body>
+<div class="a">
+  <div class="nav"><div class="brand"><img src="../public/mascot.png" alt="">엄마왔다</div><div><a>기능</a><a>고객 지원</a></div></div>
+  <section class="hero">
+    <div>
+      <span class="tag">🏠 혼자 사는 너를 위한 AI 생활 도우미</span>
+      <h1>혼자 살아도,<br><em>다 혼자 할 필요는</em><br>없으니까</h1>
+      <p class="lead">빨래, 장보기, 오늘 저녁 메뉴까지.<br>막힐 때 물어보면 엄마처럼 차근차근 알려줘요.</p>
+      <div class="btns"><span class="btn p"> App Store 출시 준비 중</span><span class="btn">▶ Google Play 출시 준비 중</span></div>
+    </div>
+    <div class="stage"><div class="blob"></div><img src="../public/mascot.png" alt="엄마왔다 캐릭터">
+      <div class="bubble b1">밥은 먹고 다니니? 🍚</div><div class="bubble b2">흰 옷은 따로 빨아!</div></div>
+  </section>
+  <div class="wave" style="background-color:var(--cream)"></div>
+  <section class="feat">
+    <h2>엄마가 챙겨 주던 것들, 이제 앱이</h2>
+    <p class="sub">필요한 것만, 필요할 때.</p>
+    <div class="grid">
+      <div class="c"><div class="ic">✅</div><h3>오늘 할 일</h3><p>집안일 루틴과 일정을 모아 오늘 할 일만 먼저.</p></div>
+      <div class="c"><div class="ic">🥕</div><h3>장보기·요리</h3><p>냉장고 재료로 요리 추천, 부족한 건 장보기 목록에.</p></div>
+      <div class="c"><div class="ic">📞</div><h3>엄빠 AI</h3><p>막히는 순간 물어보세요. 전화처럼 말로도 돼요.</p></div>
+      <div class="c"><div class="ic">👨‍👩‍👧</div><h3>가족 연결</h3><p>부모님을 초대해 레시피와 팁을 주고받아요.</p></div>
+      <div class="c"><div class="ic">🎙️</div><h3>부모님 목소리</h3><p>직접 동의·등록한 목소리로만. 언제든 삭제 가능.</p></div>
+      <div class="c"><div class="ic">📖</div><h3>생활 가이드</h3><p>세탁, 청소, 분리배출 지식을 한곳에.</p></div>
+    </div>
+  </section>
+  <div class="note"><span style="font-size:22px">💡</span><div><b>알아 두세요</b><br>엄빠 AI는 AI예요. 실제 부모님을 대신하지 않고, 틀릴 수 있어요. 건강·응급 상황은 119나 전문 기관에 먼저 연락해 주세요.</div></div>
+  <div class="foot">이용약관 · 개인정보처리방침 · AI 안내 · 고객 지원 · 계정 삭제<br>© 2026 CKLOB</div>
+</div>
+</body></html>

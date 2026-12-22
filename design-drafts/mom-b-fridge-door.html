@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>시안 B · 냉장고 메모</title>
+<style>
+body{margin:0}
+.b{--door:#e9eef2;--y:#ffe066;--g:#b8e6c9;--p:#ffc6dc;--bl:#bcd6ff;--ink:#1d2530;
+  background:var(--door);color:var(--ink);border-radius:var(--radius,16px);overflow:hidden;
+  font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;line-height:1.55;
+  background-image:linear-gradient(90deg,transparent 96%,rgba(0,0,0,.04) 96%);background-size:40px 100%}
+.b *{box-sizing:border-box}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 32px}
+.brand{font-weight:900;font-size:20px;display:flex;gap:8px;align-items:center}
+.brand img{width:34px;height:34px}
+.handle{width:10px;height:120px;border-radius:6px;background:linear-gradient(#cfd6dd,#aab3bc);position:absolute;right:18px;top:120px}
+.hero{position:relative;padding:20px 32px 40px;text-align:center}
+.magnet{display:inline-block;width:18px;height:18px;border-radius:50%;background:#e2504c;box-shadow:inset -3px -3px 0 rgba(0,0,0,.2);position:absolute;top:-8px;left:50%;margin-left:-9px}
+.big{position:relative;display:inline-block;background:#fff;padding:36px 44px 30px;transform:rotate(-1.2deg);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.big img{width:150px;margin-top:-10px}
+h1{font-size:40px;margin:8px 0 6px;letter-spacing:-.03em;line-height:1.25}
+h1 u{text-decoration:none;background:var(--y);padding:0 6px}
+.lead{margin:0;color:#5b6573}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.btn{background:var(--ink);color:#fff;border-radius:12px;padding:12px 20px;font-weight:700}
+.btn.o{background:#fff;color:var(--ink)}
+.board{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;padding:30px 32px 44px}
+.memo{width:200px;min-height:170px;padding:22px 18px 16px;position:relative;box-shadow:0 8px 16px rgba(0,0,0,.1)}
+.memo::before{content:"";position:absolute;top:-10px;left:50%;width:64px;height:22px;margin-left:-32px;background:rgba(255,255,255,.6);transform:rotate(-3deg)}
+.memo h3{margin:0 0 8px;font-size:17px}.memo p{margin:0;font-size:14px;color:#3d4652}
+.memo:nth-child(1){background:var(--y);transform:rotate(-3deg)}
+.memo:nth-child(2){background:var(--g);transform:rotate(2deg)}
+.memo:nth-child(3){background:var(--p);transform:rotate(-1deg)}
+.memo:nth-child(4){background:var(--bl);transform:rotate(3deg)}
+.memo:nth-child(5){background:#fff;transform:rotate(-2deg)}
+.memo:nth-child(6){background:var(--y);transform:rotate(1.5deg)}
+.check{list-style:none;padding:0;margin:6px 0 0;font-size:13px}.check li::before{content:"☐ "}.check li.d{text-decoration:line-through;color:#7a8390}.check li.d::before{content:"☑ "}
+.receipt{max-width:440px;margin:0 auto 40px;background:#fff;padding:22px 26px;font-size:14px;border-top:3px dashed var(--door);position:relative;
+  -webkit-mask:radial-gradient(circle 6px at 6px 100%,transparent 98%,#000) 0 0/12px 100% repeat-x}
+.receipt b{display:block;margin-bottom:4px}
+.foot{text-align:center;font-size:12px;color:#6c7684;padding:0 32px 28px}
+@media(max-width:720px){h1{font-size:30px}.big{padding:28px 22px}.memo{width:100%}}
+</style></head><body>
+<div class="b">
+  <div class="nav"><div class="brand"><img src="../public/mascot.png" alt="">엄마왔다</div><span class="btn o" style="padding:8px 14px;font-size:13px">고객 지원</span></div>
+  <section class="hero">
+    <div class="big"><span class="magnet"></span>
+      <img src="../public/mascot.png" alt="엄마왔다 캐릭터">
+      <h1>혼자 살아도,<br><u>다 혼자 감당</u>할 필요는 없으니까</h1>
+      <p class="lead">냉장고에 붙은 엄마 메모처럼, 오늘 챙길 것만 쏙쏙.</p>
+    </div>
+    <div class="btns"><span class="btn"> App Store 출시 준비 중</span><span class="btn">▶ Google Play 출시 준비 중</span></div>
+  </section>
+  <section class="board">
+    <div class="memo"><h3>오늘 할 일</h3><ul class="check"><li class="d">분리수거 (화·금)</li><li>수건 세탁</li><li>관리비 확인</li></ul></div>
+    <div class="memo"><h3>장보기·요리</h3><p>계란 2개, 대파 있음 → <b>계란볶음밥</b> 어때?<br>우유는 장보기에 담아 뒀어.</p></div>
+    <div class="memo"><h3>엄빠 AI 📞</h3><p>"니트는 어떻게 빨아?"<br>막히면 전화하듯 말로 물어봐.</p></div>
+    <div class="memo"><h3>가족 연결</h3><p>부모님 초대해서 레시피랑 팁 주고받기. 연결은 선택!</p></div>
+    <div class="memo"><h3>부모님 목소리</h3><p>직접 동의·등록한 목소리로만 답해 줘. 언제든 삭제 OK.</p></div>
+    <div class="memo"><h3>생활 가이드</h3><p>세탁 기호, 곰팡이 청소, 쓰레기 배출 요일까지.</p></div>
+  </section>
+  <div class="receipt"><b>※ 알아 두세요</b>엄빠 AI는 AI예요. 실제 부모님을 대신하지 않고, 틀릴 수 있어요. 건강·응급 상황은 119나 전문 기관에 먼저 연락해 주세요.</div>
+  <div class="foot">이용약관 · 개인정보처리방침 · AI 안내 · 계정 삭제 · © 2026 CKLOB</div>
+</div>
+</body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>시안 C · 클린 앱 쇼케이스</title>
+<style>
+body{margin:0}
+.c{--bg:#f6f8fc;--ink:#111827;--sub:#6b7280;--blue:#2f6fe4;--blue2:#5b9bff;--pink:#f7c9de;--line:#e6eaf2;
+  background:var(--bg);color:var(--ink);border-radius:var(--radius,16px);overflow:hidden;
+  font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;line-height:1.55}
+.c *{box-sizing:border-box}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 32px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.7)}
+.brand{display:flex;gap:8px;align-items:center;font-weight:800}.brand img{width:28px}
+.pill{font-size:13px;background:var(--ink);color:#fff;border-radius:999px;padding:7px 14px;font-weight:600}
+.hero{display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:center;padding:56px 32px 48px;
+  background:radial-gradient(600px 300px at 85% 30%,rgba(91,155,255,.25),transparent),radial-gradient(400px 260px at 70% 90%,rgba(247,201,222,.5),transparent)}
+.eyebrow{color:var(--blue);font-weight:700;font-size:14px}
+h1{font-size:46px;line-height:1.2;margin:10px 0 14px;letter-spacing:-.035em}
+h1 span{background:linear-gradient(90deg,var(--blue),#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--sub);font-size:17px;margin:0 0 26px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--ink);color:#fff;border-radius:14px;padding:13px 20px;font-weight:700;font-size:15px}
+.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.stats{display:flex;gap:28px;margin-top:30px;font-size:13px;color:var(--sub)}.stats b{display:block;font-size:20px;color:var(--ink)}
+.phone{background:#0f172a;border-radius:40px;padding:10px;box-shadow:0 30px 60px rgba(17,24,39,.25);transform:rotate(3deg)}
+.screen{background:#fff;border-radius:31px;padding:18px 14px;height:520px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.top img{width:30px;height:30px;border-radius:50%;background:var(--pink)}
+.top small{color:#16a34a;font-weight:600;font-size:11px}
+.m{max-width:82%;padding:9px 12px;border-radius:16px;font-size:13px}
+.m.ai{background:#f1f4f9;border-top-left-radius:4px}
+.m.me{background:var(--blue);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11px;margin:4px 4px 0 0;color:var(--ink)}
+.voice{margin-top:auto;display:flex;align-items:center;gap:8px;background:#f1f4f9;border-radius:999px;padding:8px 10px;font-size:12px;color:var(--sub)}
+.voice i{width:30px;height:30px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff;font-style:normal}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:8px 32px 40px}
+.t{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.t h3{margin:0 0 4px;font-size:17px}.t p{margin:0;color:var(--sub);font-size:14px}
+.t.w{grid-column:span 2}
+.t.dark{background:var(--ink);color:#fff}.t.dark p{color:#9ca3af}
+.t.blue{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:0}.t.blue p{color:#dbe7ff}
+.k{font-size:12px;font-weight:700;color:var(--blue);margin-bottom:10px}.t.dark .k,.t.blue .k{color:var(--pink)}
+.mini{display:flex;gap:6px;margin-top:14px}.mini span{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.3)}.mini span.on{background:#fff}
+.warn{margin:0 32px 36px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:16px 20px;font-size:14px;color:var(--sub)}
+.warn b{color:var(--ink)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:20px 32px 28px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.phone{max-width:280px;margin:0 auto}.bento{grid-template-columns:1fr 1fr}h1{font-size:34px}}
+</style></head><body>
+<div class="c">
+  <div class="nav"><div class="brand"><img src="../public/mascot.png" alt="">엄마왔다</div><span class="pill">출시 알림 받기</span></div>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">AI 생활 도우미 · 1인 가구</div>
+      <h1>혼자 살아도,<br>모든 걸 <span>혼자 감당할</span><br>필요는 없으니까</h1>
+      <p class="lead">오늘 할 일, 장보기, 요리, 생활 고민까지.<br>엄빠 AI가 옆에서 같이 챙겨요.</p>
+      <div class="btns"><span class="btn"> App Store 준비 중</span><span class="btn g">▶ Google Play 준비 중</span></div>
+      <div class="stats"><div><b>6가지</b>생활 기능</div><div><b>음성</b>통화처럼 질문</div><div><b>선택</b>가족 연결</div></div>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="top"><img src="../public/mascot.png" alt="">엄빠 AI <small>● 대화 중</small></div>
+      <div class="m me">흰 티에 김치국물 묻었어 ㅠ</div>
+      <div class="m ai">아이고~ 바로 찬물로 헹구고, 주방세제 살짝 묻혀서 톡톡 두드려 봐. 뜨거운 물은 안 돼!</div>
+      <div class="m me">세제 없으면?</div>
+      <div class="m ai">그럼 양치용 치약도 괜찮아. 그리고 저녁은 먹었니?<br><span class="chip">🍳 냉장고로 요리 추천</span><span class="chip">🧺 세탁 가이드</span></div>
+      <div class="voice"><i>🎙</i>눌러서 말로 물어보기</div>
+    </div></div>
+  </section>
+  <section class="bento">
+    <div class="t w blue"><div class="k">TODAY</div><h3>오늘 할 일</h3><p>집안일 루틴과 일정을 모아, 오늘 해야 할 것만 먼저 보여줘요.</p><div class="mini"><span class="on"></span><span class="on"></span><span></span><span></span></div></div>
+    <div class="t"><div class="k">COOK</div><h3>장보기·요리</h3><p>냉장고 재료로 요리 추천, 부족한 재료는 목록에.</p></div>
+    <div class="t"><div class="k">GUIDE</div><h3>생활 가이드</h3><p>세탁·청소·분리배출을 한곳에.</p></div>
+    <div class="t"><div class="k">FAMILY</div><h3>가족 연결</h3><p>부모님 초대해 팁 주고받기. 연결은 선택.</p></div>
+    <div class="t"><div class="k">CALL</div><h3>엄빠 AI</h3><p>막히는 순간, 전화처럼 말로 물어보세요.</p></div>
+    <div class="t w dark"><div class="k">VOICE</div><h3>부모님 목소리</h3><p>부모님이 직접 동의하고 등록한 목소리로만 답변해요. 언제든 삭제할 수 있어요.</p></div>
+  </section>
+  <div class="warn"><b>알아 두세요 · </b>엄빠 AI는 AI예요. 실제 부모님을 대신하지 않고, 틀릴 수 있어요. 건강·응급 상황은 119나 전문 기관에 먼저 연락해 주세요.</div>
+  <div class="foot"><span>이용약관 · 개인정보처리방침 · AI 안내 · 고객 지원 · 계정 삭제</span><span>© 2026 CKLOB</span></div>
+</div>
+</body></html>

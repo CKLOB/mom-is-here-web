@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>시안 D · 에디토리얼</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&display=swap"><style>
+body{margin:0}
+.d{--paper:#f7f5f0;--ink:#1f1d1a;--sub:#7b766d;--rule:#d9d4c9;--blue:#2c5fd1;
+  background:var(--paper);color:var(--ink);border-radius:var(--radius,12px);overflow:hidden;
+  font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;line-height:1.7;letter-spacing:-.01em}
+.d *{box-sizing:border-box}
+.serif{font-family:'Noto Serif KR','AppleMyungjo','Nanum Myeongjo','Batang',serif;font-weight:600;letter-spacing:-.03em}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 48px;font-size:14px}
+.nav b{font-size:16px}
+.nav span{color:var(--sub)}
+.nav span+span{margin-left:24px}
+.hero{padding:72px 48px 64px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;border-bottom:1px solid var(--rule)}
+.kicker{font-size:13px;color:var(--sub);margin-bottom:20px}
+h1{font-size:52px;line-height:1.3;margin:0}
+.lead{margin:28px 0 0;color:var(--sub);max-width:400px}
+.dl{display:flex;gap:28px;margin-top:36px;font-size:14px}
+.dl span{border-bottom:1px solid var(--ink);padding-bottom:2px}
+.dl span.off{color:var(--sub);border-color:var(--rule)}
+.portrait{width:220px;height:280px;background:#ebe6dc;border-radius:110px 110px 6px 6px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.portrait img{width:200px;margin-bottom:-6px}
+.cap{font-size:12px;color:var(--sub);margin-top:10px;text-align:center}
+.sec{padding:64px 48px;display:grid;grid-template-columns:200px 1fr;gap:40px;border-bottom:1px solid var(--rule)}
+.sec h2{font-size:15px;margin:0;font-weight:600}
+.list{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.item{padding:22px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:40px 1fr}
+.item .n{font-size:13px;color:var(--blue);padding-top:3px}
+.item h3{margin:0 0 4px;font-size:18px}
+.item p{margin:0;color:var(--sub);font-size:14px}
+.quote{padding:72px 48px;text-align:center;border-bottom:1px solid var(--rule)}
+.quote p{font-size:28px;line-height:1.5;margin:0}
+.quote small{display:block;margin-top:16px;color:var(--sub);font-size:13px}
+.notice{color:var(--sub);font-size:14px;max-width:560px;margin:0}
+.foot{display:flex;justify-content:space-between;padding:28px 48px 36px;font-size:12px;color:var(--sub)}
+.foot nav span+span{margin-left:16px}
+@media(max-width:760px){.hero,.sec{grid-template-columns:1fr;padding-inline:24px}.list{grid-template-columns:1fr}h1{font-size:36px}.portrait{margin:0 auto}.nav,.quote,.foot{padding-inline:24px}}
+</style></head><body>
+<div class="d">
+  <div class="nav"><b>엄마왔다</b><div><span>소개</span><span>고객 지원</span></div></div>
+  <section class="hero">
+    <div>
+      <div class="kicker">1인 가구를 위한 생활 도우미</div>
+      <h1 class="serif">혼자 살아도,<br>모든 것을 혼자<br>감당할 필요는 없으니까.</h1>
+      <p class="lead">오늘 할 일부터 저녁 메뉴, 빨래하다 막히는 순간까지. 엄마왔다가 곁에서 같이 챙겨요.</p>
+      <div class="dl"><span class="off">App Store — 준비 중</span><span class="off">Google Play — 준비 중</span></div>
+    </div>
+    <div><div class="portrait"><img src="../public/mascot.png" alt="엄마왔다 캐릭터"></div><div class="cap">엄빠 AI</div></div>
+  </section>
+  <section class="sec">
+    <h2>하는 일</h2>
+    <div class="list">
+      <div class="item"><span class="n">01</span><div><h3>오늘 할 일</h3><p>집안일 루틴과 일정을 모아, 오늘 해야 할 일만 먼저 보여줘요.</p></div></div>
+      <div class="item"><span class="n">02</span><div><h3>장보기·요리</h3><p>냉장고 재료로 만들 요리를 추천하고, 부족한 재료는 목록에 담아요.</p></div></div>
+      <div class="item"><span class="n">03</span><div><h3>엄빠 AI</h3><p>막히는 순간 물어보면 차근차근. 전화처럼 말로도 물어볼 수 있어요.</p></div></div>
+      <div class="item"><span class="n">04</span><div><h3>가족 연결</h3><p>부모님을 초대해 레시피와 생활 팁을 주고받아요. 연결은 선택이에요.</p></div></div>
+      <div class="item"><span class="n">05</span><div><h3>부모님 목소리</h3><p>부모님이 직접 동의하고 등록한 목소리로만 답해요. 언제든 삭제할 수 있어요.</p></div></div>
+      <div class="item"><span class="n">06</span><div><h3>생활 가이드</h3><p>세탁, 청소, 쓰레기 배출 같은 생활 지식을 한곳에 모았어요.</p></div></div>
+    </div>
+  </section>
+  <section class="quote"><p class="serif">“흰 옷은 따로 빨고,<br>밥은 꼭 챙겨 먹어.”</p><small>— 누구나 한 번쯤 들어 본 그 잔소리처럼</small></section>
+  <section class="sec">
+    <h2>알아 두세요</h2>
+    <p class="notice">엄빠 AI는 AI예요. 실제 부모님을 대신하지 않고, 틀릴 수 있어요. 건강·응급 상황은 119나 전문 기관에 먼저 연락해 주세요.</p>
+  </section>
+  <div class="foot"><nav><span>이용약관</span><span>개인정보처리방침</span><span>AI 안내</span><span>계정 삭제</span></nav><span>© 2026 CKLOB</span></div>
+</div>
+</body></html>

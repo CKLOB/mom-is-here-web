@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>시안 E · 제품 소개형</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&display=swap"><style>
+body{margin:0}
+.e{--ink:#191f28;--sub:#6b7684;--faint:#f2f4f6;--line:#e5e8eb;--blue:#2f6fe4;--blueBg:#eaf1fe;
+  background:#fff;color:var(--ink);border-radius:var(--radius,12px);overflow:hidden;
+  font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;line-height:1.6;letter-spacing:-.02em}
+.e *{box-sizing:border-box}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 40px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700}.brand img{width:26px}
+.nav a{font-size:14px;color:var(--sub)}
+.hero{text-align:center;padding:72px 40px 0}
+h1{font-size:48px;line-height:1.3;margin:0;font-weight:800}
+.lead{color:var(--sub);font-size:18px;margin:20px 0 32px}
+.btns{display:flex;gap:8px;justify-content:center}
+.btn{border-radius:12px;padding:13px 22px;font-weight:600;font-size:15px;background:var(--faint);color:var(--sub)}
+.hero img{display:block;width:240px;margin:48px auto 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:80px 64px;border-top:1px solid var(--line)}
+.row.rev .txt{order:2}
+.k{color:var(--blue);font-weight:700;font-size:15px;margin-bottom:10px}
+.row h2{font-size:32px;line-height:1.4;margin:0 0 14px}
+.row p{color:var(--sub);margin:0;font-size:16px}
+.ui{background:var(--faint);border-radius:24px;padding:28px}
+.card{background:#fff;border-radius:16px;padding:18px 20px}
+.card+.card{margin-top:10px}
+.cap{font-size:13px;color:var(--sub);margin-bottom:12px}
+.todo{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:15px}
+.todo+.todo{border-top:1px solid var(--faint)}
+.box{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:none}
+.todo.on .box{background:var(--blue);border-color:var(--blue);position:relative}
+.todo.on .box::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.todo.on span{color:var(--sub);text-decoration:line-through}
+.todo em{margin-left:auto;font-style:normal;font-size:12px;color:var(--sub)}
+.recipe{display:flex;justify-content:space-between;align-items:center}
+.recipe b{font-size:16px}.recipe small{color:var(--sub);display:block}
+.tag{font-size:12px;color:var(--blue);background:var(--blueBg);border-radius:6px;padding:4px 8px;font-weight:600}
+.chat{display:flex;flex-direction:column;gap:8px}
+.msg{max-width:80%;padding:10px 14px;border-radius:18px;font-size:14px}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff}
+.msg.ai{background:#fff}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}.who img{width:28px;height:28px;border-radius:50%;background:#fff}
+.small{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 64px 80px}
+.small div{background:var(--faint);border-radius:20px;padding:24px}
+.small h3{margin:0 0 6px;font-size:17px}.small p{margin:0;color:var(--sub);font-size:14px}
+.notice{margin:0 64px 56px;font-size:13px;color:var(--sub);text-align:center}
+.foot{background:var(--faint);padding:28px 64px;font-size:12px;color:var(--sub)}
+.foot nav{display:flex;gap:16px;margin-bottom:6px;color:var(--ink)}
+@media(max-width:760px){.row{grid-template-columns:1fr;padding:56px 24px;gap:28px}.row.rev .txt{order:0}.small{grid-template-columns:1fr;padding:0 24px 56px}h1{font-size:34px}.hero{padding-inline:24px}}
+</style></head><body>
+<div class="e">
+  <div class="nav"><div class="brand"><img src="../public/mascot.png" alt="">엄마왔다</div><a>고객 지원</a></div>
+  <section class="hero">
+    <h1>혼자 살아도,<br>혼자 감당하지 않게</h1>
+    <p class="lead">독립생활의 일상을 챙겨 주는 AI 생활 도우미</p>
+    <div class="btns"><span class="btn">App Store 출시 준비 중</span><span class="btn">Google Play 출시 준비 중</span></div>
+    <img src="../public/mascot.png" alt="엄마왔다 캐릭터">
+  </section>
+
+  <section class="row">
+    <div class="txt"><div class="k">오늘 할 일</div><h2>해야 할 일만<br>먼저 보여줘요</h2><p>집안일 루틴과 일정을 한곳에 모아, 오늘 챙길 것만 골라 드려요.</p></div>
+    <div class="ui"><div class="card"><div class="cap">12월 21일 월요일</div>
+      <div class="todo on"><span class="box"></span><span>분리수거 내놓기</span><em>오전</em></div>
+      <div class="todo"><span class="box"></span><span>수건 세탁</span><em>3일 만</em></div>
+      <div class="todo"><span class="box"></span><span>관리비 확인</span><em>D-2</em></div>
+    </div></div>
+  </section>
+
+  <section class="row rev">
+    <div class="txt"><div class="k">장보기·요리</div><h2>냉장고에 있는 걸로<br>오늘 저녁 정해요</h2><p>있는 재료로 만들 요리를 추천하고, 부족한 재료는 장보기 목록에 담아요.</p></div>
+    <div class="ui">
+      <div class="card recipe"><div><b>계란볶음밥</b><small>계란 · 대파 · 밥 — 15분</small></div><span class="tag">재료 다 있음</span></div>
+      <div class="card recipe"><div><b>된장찌개</b><small>두부 · 애호박 — 25분</small></div><span class="tag">애호박 담기</span></div>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="txt"><div class="k">엄빠 AI</div><h2>막히는 순간,<br>물어보면 돼요</h2><p>빨래, 청소, 요리처럼 막히는 순간에 차근차근 알려줘요. 전화처럼 말로도 물어볼 수 있어요.</p></div>
+    <div class="ui chat">
+      <div class="msg me">흰 티에 김치국물 묻었어</div>
+      <div class="who"><img src="../public/mascot.png" alt="">엄빠 AI</div>
+      <div class="msg ai">찬물로 먼저 헹구고, 주방세제를 살짝 묻혀 두드려 봐. 뜨거운 물은 얼룩이 더 남아.</div>
+    </div>
+  </section>
+
+  <section class="small">
+    <div><h3>가족 연결</h3><p>부모님을 초대해 레시피와 생활 팁을 주고받아요. 연결은 선택이에요.</p></div>
+    <div><h3>부모님 목소리</h3><p>직접 동의하고 등록한 목소리로만 답해요. 언제든 삭제할 수 있어요.</p></div>
+    <div><h3>생활 가이드</h3><p>세탁, 청소, 쓰레기 배출 같은 생활 지식을 한곳에.</p></div>
+  </section>
+  <p class="notice">엄빠 AI는 AI예요. 실제 부모님을 대신하지 않고, 틀릴 수 있어요. 건강·응급 상황은 119나 전문 기관에 먼저 연락해 주세요.</p>
+  <div class="foot"><nav><span>이용약관</span><span>개인정보처리방침</span><span>AI 안내</span><span>계정 삭제</span></nav>© 2026 CKLOB</div>
+</div>
+</body></html>
