@@ -110,6 +110,8 @@ img { display: block; }
 .shots img { position: absolute; inset: 40px 0 0; width: 100%; height: calc(100% - 40px); object-fit: contain; object-position: top center; opacity: 0; transform: translateX(24%); transition: opacity 0.6s var(--ease), transform 0.9s var(--ease); }
 .shots img.on { opacity: 1; transform: none; z-index: 1; }
 .shots img.out { opacity: 0; transform: translateX(-14%) scale(0.98); }
+/* hero screens are a filmstrip scrubbed by --s */
+.js .hero .shots img { opacity: 1; transition: none; transform: translateX(calc((var(--i) - var(--s, 0)) * 100%)); }
 .shots .ph-island, .shots .ph-home, .shots .ph-status { z-index: 6; }
 .ph-status { position: absolute; inset: 0 0 auto; height: 42px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 28px; font-size: 13px; font-weight: 600; color: var(--ink); }
 .ph-status span { display: flex; gap: 4px; align-items: center; }
@@ -132,7 +134,7 @@ body.night { background: #0e1014; color: #fff; }
 .js .mask.in .ln > span { transform: none; }
 
 /* hero is pinned while scrolling; --t (0..1) scrubs the phone zoom, mascot and notifications */
-.js .hero { height: 230vh; padding-top: 0; overflow: clip; }
+.js .hero { height: 420vh; padding-top: 0; overflow: clip; }
 .js .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; padding-top: 148px; }
 .hero .wrap { will-change: transform, opacity; }
 .pin { --e: calc(var(--t, 1) * (2 - var(--t, 1))); }
