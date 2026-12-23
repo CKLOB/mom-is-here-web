@@ -1,9 +1,18 @@
 export type DocKey = 'terms' | 'privacy' | 'ai' | 'support' | 'delete';
 
+type Section = {
+  heading: string;
+  body: string[];
+  /** faq: '질문: 답' 줄을 질문 카드로, alert: 주의 상자로 보여 준다. */
+  kind?: 'faq' | 'alert';
+};
+
 type Doc = {
   title: string;
+  /** 페이지 상단에 보여 줄 한 줄 소개. */
+  summary: string;
   effective: string;
-  sections: { heading: string; body: string[] }[];
+  sections: Section[];
 };
 
 // TODO(출시 전): AI Hub가 내부적으로 외부 모델 업체로 정보를 다시 넘기는지, AI Hub의 데이터 처리 방침(보관 기간·학습 사용 여부)을 확인해 위탁 업체 목록에 반영한다.
@@ -13,6 +22,7 @@ const EFFECTIVE = '2026년 12월 22일 (초안)';
 export const DOCS: Record<DocKey, Doc> = {
   terms: {
     title: '서비스 이용약관',
+    summary: '엄마왔다를 쓰는 동안 서로 지켜야 할 약속을 정리했어요.',
     effective: EFFECTIVE,
     sections: [
       {
@@ -87,6 +97,7 @@ export const DOCS: Record<DocKey, Doc> = {
   },
   privacy: {
     title: '개인정보처리방침',
+    summary: '어떤 정보를 왜 모으고, 어떻게 지키고 지우는지 알려 드려요.',
     effective: EFFECTIVE,
     sections: [
       {
@@ -198,6 +209,7 @@ export const DOCS: Record<DocKey, Doc> = {
   },
   ai: {
     title: 'AI 답변 안내',
+    summary: '엄빠 AI와 합성 음성을 쓰기 전에 꼭 알아 두세요.',
     effective: EFFECTIVE,
     sections: [
       {
@@ -208,6 +220,7 @@ export const DOCS: Record<DocKey, Doc> = {
       },
       {
         heading: '응급 상황',
+        kind: 'alert',
         body: ['건강·응급 상황은 119나 전문 기관에 먼저 연락해 주세요.'],
       },
       {
@@ -220,6 +233,7 @@ export const DOCS: Record<DocKey, Doc> = {
   },
   support: {
     title: '고객 지원',
+    summary: '불편한 점이 있으면 언제든 알려 주세요. 빠르게 도와드릴게요.',
     effective: EFFECTIVE,
     sections: [
       {
@@ -228,6 +242,7 @@ export const DOCS: Record<DocKey, Doc> = {
       },
       {
         heading: '자주 묻는 질문',
+        kind: 'faq',
         body: [
           '로그인이 안 돼요: 카카오, 구글, 애플 중 처음 가입한 계정으로 로그인해 주세요. 계속 안 되면 앱을 완전히 종료한 뒤 다시 열어 주세요.',
           '알림이 안 와요: 휴대폰 설정에서 엄마왔다 알림이 켜져 있는지, 앱의 마이 페이지 알림 설정이 켜져 있는지 확인해 주세요.',
@@ -237,6 +252,7 @@ export const DOCS: Record<DocKey, Doc> = {
       },
       {
         heading: '긴급 상황',
+        kind: 'alert',
         body: [
           '엄빠 AI는 응급 상황을 대신하지 않아요. 건강·응급 상황은 119나 전문 기관에 먼저 연락해 주세요.',
         ],
@@ -245,6 +261,7 @@ export const DOCS: Record<DocKey, Doc> = {
   },
   delete: {
     title: '계정 삭제 안내',
+    summary: '탈퇴 방법과 지워지는 정보를 미리 확인해 주세요.',
     effective: EFFECTIVE,
     sections: [
       {
@@ -265,6 +282,7 @@ export const DOCS: Record<DocKey, Doc> = {
       },
       {
         heading: '알아 둘 점',
+        kind: 'alert',
         body: ['탈퇴 후에는 복구할 수 없어요. 가족에게 공유했던 내용도 함께 사라져요.'],
       },
     ],
