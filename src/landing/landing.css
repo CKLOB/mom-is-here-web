@@ -110,8 +110,8 @@ img { display: block; }
 .shots img { position: absolute; inset: 40px 0 0; width: 100%; height: calc(100% - 40px); object-fit: contain; object-position: top center; opacity: 0; transform: translateX(24%); transition: opacity 0.6s var(--ease), transform 0.9s var(--ease); }
 .shots img.on { opacity: 1; transform: none; z-index: 1; }
 .shots img.out { opacity: 0; transform: translateX(-14%) scale(0.98); }
-/* hero screens are a filmstrip scrubbed by --s */
-.js .hero .shots img { opacity: 1; transition: none; transform: translateX(calc((var(--i) - var(--s, 0)) * 100%)); }
+/* screens are a filmstrip scrubbed by --s */
+.js .shots img { opacity: 1; transition: none; transform: translateX(calc((var(--i) - var(--s, 0)) * 100%)); }
 .shots .ph-island, .shots .ph-home, .shots .ph-status { z-index: 6; }
 .ph-status { position: absolute; inset: 0 0 auto; height: 42px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 28px; font-size: 13px; font-weight: 600; color: var(--ink); }
 .ph-status span { display: flex; gap: 4px; align-items: center; }
@@ -152,7 +152,10 @@ body.night { background: #0e1014; color: #fff; }
 .js .panel.rv { transform: translateY(60px) scale(0.92); transition: opacity 1s var(--ease) var(--d), transform 1.4s var(--ease) var(--d); }
 .js .panel.rv.in { transform: none; }
 .panel { perspective: 1200px; }
-.panel .phone { transform: translateY(var(--py, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); will-change: transform; }
+.panel .phone { transform: translateY(calc((1 - var(--z, 1)) * 160px)) scale(calc(0.84 + var(--z, 1) * 0.16)) rotateX(calc(var(--rx, 0deg) + (1 - var(--z, 1)) * 22deg)) rotateY(var(--ry, 0deg)); opacity: calc(0.3 + var(--z, 1) * 0.7); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); will-change: transform; }
+/* feature sections pin while their phone plays */
+.js .feat { height: 260vh; padding: 0; }
+.js .feat .wrap { position: sticky; top: 0; height: 100vh; }
 
 /* buttons: light sweep */
 .btn { position: relative; overflow: hidden; }
@@ -189,6 +192,8 @@ body.night { background: #0e1014; color: #fff; }
   .feat.alt .copy { order: 0; }
 }
 @media (max-width: 760px) {
+  .js .feat { height: auto; padding: 96px 0; }
+  .js .feat .wrap { position: static; height: auto; }
   .hd nav { display: none; }
   .wrap { padding: 0 20px; }
   .hero, .js .pin { padding-top: 128px; }
@@ -205,5 +210,6 @@ body.night { background: #0e1014; color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .feat { height: auto; padding: 140px 0; } .js .feat .wrap { position: static; height: auto; }
   .js .hero { height: auto; padding-top: 148px; } .js .pin { position: static; height: auto; padding-top: 0; }
 }
