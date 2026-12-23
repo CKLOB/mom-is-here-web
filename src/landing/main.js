@@ -59,20 +59,34 @@ const pin = $('.pin');
 const stage = $('.stage');
 const heroCopy = $('.hero .wrap');
 const heroShots = $$('.hero .screen img');
-let shot = 0;
+heroShots.forEach((img, i) => img.style.setProperty('--i', i));
+const clamp = (v) => Math.min(Math.max(v, 0), 1);
+const smooth = (x) => x * x * (3 - 2 * x);
+// hero timeline, like scrubbing a video: 0–.4 phone zooms in, .45–1 app screens slide by.
+// The played position eases toward the scroll position, so motion stays smooth between wheel ticks.
+let cur = 0;
+let running = false;
+const heroLoop = () => {
+  const target = clamp(scrollY / (hero.offsetHeight - innerHeight));
+  cur += (target - cur) * 0.08;
+  if (Math.abs(target - cur) < 0.0004) cur = target;
+  const z = clamp(cur / 0.4);
+  const p = clamp((cur - 0.45) / 0.5) * (heroShots.length - 1);
+  const s = Math.floor(p) + smooth(p % 1); // dwell on each screen, glide between
+  pin.style.setProperty('--t', z.toFixed(4));
+  pin.style.setProperty('--s', s.toFixed(4));
+  pin.style.setProperty('--hy', `${-(stage.offsetTop - 150)}px`);
+  heroCopy.style.opacity = String(Math.max(1 - z * 2.5, 0));
+  heroCopy.style.transform = `translateY(${-z * 80}px)`;
+  running = cur !== target;
+  if (running) requestAnimationFrame(heroLoop);
+};
 const panels = $$('.panel');
 let ticking = false;
 const frame = () => {
   ticking = false;
   const vh = innerHeight;
-  const t = Math.min(Math.max(scrollY / (hero.offsetHeight - vh), 0), 1);
-  pin.style.setProperty('--t', t.toFixed(4));
-  pin.style.setProperty('--hy', `${-(stage.offsetTop - 150)}px`);
-  heroCopy.style.opacity = String(Math.max(1 - t * 2.5, 0));
-  heroCopy.style.transform = `translateY(${-t * 80}px)`;
-  // app screens advance with the scroll, not a timer
-  const n = Math.min(Math.floor(t * heroShots.length), heroShots.length - 1);
-  if (n !== shot) { heroShots[shot].classList.remove('on'); heroShots[n].classList.add('on'); shot = n; }
+  if (!running) { running = true; heroLoop(); }
   for (const el of panels) {
     const r = el.getBoundingClientRect();
     if (r.bottom < 0 || r.top > vh) continue;
