@@ -15,6 +15,11 @@ $$('.screen').forEach((s) => {
 });
 $('.wave').innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="animation-delay:${((i * 137) % 900) / 1000}s;animation-duration:${0.5 + ((i * 53) % 50) / 100}s"></i>`).join('');
 
+// headlines: one masked line per <br>
+$$('.mask').forEach((el) => {
+  el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map((l, i) => `<span class="ln" style="--i:${i}"><span>${l.trim()}</span></span>`).join('');
+});
+
 // header
 const hd = $('.hd');
 const onScroll = () => hd.classList.toggle('on', scrollY > 8);
@@ -27,8 +32,54 @@ const io = new IntersectionObserver(
   { threshold: 0.15, rootMargin: '0px 0px -6% 0px' },
 );
 // hero plays on load; everything else when scrolled into view
-requestAnimationFrame(() => $$('.hero .rv').forEach((el) => el.classList.add('in')));
-$$('.rv').forEach((el) => el.closest('.hero') || io.observe(el));
+const heroPhone = $('.phone.intro');
+requestAnimationFrame(() => {
+  document.body.classList.add('loaded');
+  $$('.hero .rv, .hero .mask').forEach((el) => el.classList.add('in'));
+  setTimeout(() => heroPhone.classList.add('settled'), reduce ? 0 : 2100);
+});
+$$('.rv, .mask').forEach((el) => el.closest('.hero') || io.observe(el));
+
+// the page dims to night while the voice section is centered
+new IntersectionObserver((es) => es.forEach((e) => document.body.classList.toggle('night', e.isIntersecting)), {
+  rootMargin: '-45% 0px -45% 0px',
+}).observe($('#voice'));
+
+// scroll-linked motion: hero copy lifts away, phones drift inside their panels
+const heroCopy = $('.hero .wrap');
+const panels = $$('.panel');
+let ticking = false;
+const frame = () => {
+  ticking = false;
+  const vh = innerHeight;
+  const h = Math.min(scrollY / vh, 1);
+  heroCopy.style.opacity = String(Math.max(1 - h * 1.5, 0));
+  heroCopy.style.transform = `translateY(${-h * 70}px) scale(${1 - h * 0.06})`;
+  heroPhone.style.setProperty('--hy', `${-h * 90}px`);
+  heroPhone.style.setProperty('--hs', String(1 + h * 0.08));
+  for (const el of panels) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) continue;
+    const p = (r.top + r.height / 2 - vh / 2) / vh;
+    $('.phone', el).style.setProperty('--py', `${p * 80}px`);
+  }
+};
+if (!reduce) {
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
+  // phones lean toward the cursor
+  if (matchMedia('(hover: hover)').matches) {
+    panels.forEach((el) => {
+      const ph = $('.phone', el);
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        ph.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 14}deg`);
+        ph.style.setProperty('--rx', `${-((e.clientY - r.top) / r.height - 0.5) * 10}deg`);
+      });
+      el.addEventListener('mouseleave', () => { ph.style.setProperty('--rx', '0deg'); ph.style.setProperty('--ry', '0deg'); });
+    });
+  }
+}
 
 // little stories inside the phones, played once when they come into view
 const scenes = {
