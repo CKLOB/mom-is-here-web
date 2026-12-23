@@ -5,10 +5,10 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <header className="header">
-        <Link to="/" className="brand">
+        <a href="/" className="brand">
           <img src="/favicon.png" alt="" width={28} height={28} />
           엄마왔다
-        </Link>
+        </a>
       </header>
       <main>{children}</main>
       <footer className="footer">

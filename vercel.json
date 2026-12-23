@@ -3,6 +3,6 @@
     { "source": "/.well-known/apple-app-site-association", "destination": "https://cklob-api.https.gsmsv.site/.well-known/apple-app-site-association" },
     { "source": "/.well-known/assetlinks.json", "destination": "https://cklob-api.https.gsmsv.site/.well-known/assetlinks.json" },
     { "source": "/invite/:code", "destination": "https://cklob-api.https.gsmsv.site/invite/:code" },
-    { "source": "/((?!assets/|.*\\..*).*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|.*\\..*).+)", "destination": "/app.html" }
   ]
 }

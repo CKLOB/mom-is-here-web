@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 
 import { Layout } from './components/layout';
-import { Home } from './pages/home';
 import { Legal } from './pages/legal';
 import { NotFound } from './pages/not-found';
 
@@ -21,7 +20,6 @@ function Site() {
     <Layout>
       <ScrollTop />
       <Routes>
-        <Route path="/" element={<Home />} />
         <Route path="/terms" element={<Legal doc="terms" />} />
         <Route path="/privacy" element={<Legal doc="privacy" />} />
         <Route path="/ai-notice" element={<Legal doc="ai" />} />
