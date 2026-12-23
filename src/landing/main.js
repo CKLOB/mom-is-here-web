@@ -11,20 +11,6 @@ const STATUS = `<div class="ph-status"><b>9:41</b><span>
 </span></div><i class="ph-island"></i><i class="ph-home"></i>`;
 $$('.screen').forEach((sc) => sc.insertAdjacentHTML('beforeend', STATUS));
 
-// screens inside a phone take turns, like tapping through the app
-const cycle = (sc, ms = 2800) => {
-  const imgs = $$('img', sc);
-  if (imgs.length < 2 || reduce) return;
-  let i = 0;
-  setInterval(() => {
-    imgs[i].classList.replace('on', 'out');
-    const prev = imgs[i];
-    setTimeout(() => prev.classList.remove('out'), 900);
-    i = (i + 1) % imgs.length;
-    imgs[i].classList.add('on');
-  }, ms);
-};
-
 // headlines: one masked line per <br>
 $$('.mask').forEach((el) => {
   el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map((l, i) => `<span class="ln" style="--i:${i}"><span>${l.trim()}</span></span>`).join('');
@@ -53,50 +39,67 @@ new IntersectionObserver((es) => es.forEach((e) => document.body.classList.toggl
   rootMargin: '-45% 0px -45% 0px',
 }).observe($('#voice'));
 
-// scroll-linked motion: the pinned hero zooms its phone by scroll progress, phones drift inside their panels
+// scroll-scrubbed timelines, like scrubbing a video. Each scene's played position eases toward
+// its scroll position every frame, so motion glides between wheel ticks instead of jumping.
+const clamp = (v) => Math.min(Math.max(v, 0), 1);
+const smooth = (x) => x * x * (3 - 2 * x);
+// app screens slide by as a filmstrip, dwelling on each one
+const film = (el, p) => {
+  const n = $$('.screen img', el).length - 1;
+  const x = clamp(p) * n;
+  el.style.setProperty('--s', (Math.floor(x) + smooth(x % 1)).toFixed(4));
+};
+$$('.screen').forEach((sc) => $$('img', sc).forEach((img, i) => img.style.setProperty('--i', i)));
+
+const scenes = [];
+// hero: 0–.4 phone zooms in with mascot and notifications, .45–1 screens slide by
 const hero = $('.hero');
 const pin = $('.pin');
 const stage = $('.stage');
 const heroCopy = $('.hero .wrap');
-const heroShots = $$('.hero .screen img');
-heroShots.forEach((img, i) => img.style.setProperty('--i', i));
-const clamp = (v) => Math.min(Math.max(v, 0), 1);
-const smooth = (x) => x * x * (3 - 2 * x);
-// hero timeline, like scrubbing a video: 0–.4 phone zooms in, .45–1 app screens slide by.
-// The played position eases toward the scroll position, so motion stays smooth between wheel ticks.
-let cur = 0;
-let running = false;
-const heroLoop = () => {
-  const target = clamp(scrollY / (hero.offsetHeight - innerHeight));
-  cur += (target - cur) * 0.08;
-  if (Math.abs(target - cur) < 0.0004) cur = target;
-  const z = clamp(cur / 0.4);
-  const p = clamp((cur - 0.45) / 0.5) * (heroShots.length - 1);
-  const s = Math.floor(p) + smooth(p % 1); // dwell on each screen, glide between
-  pin.style.setProperty('--t', z.toFixed(4));
-  pin.style.setProperty('--s', s.toFixed(4));
-  pin.style.setProperty('--hy', `${-(stage.offsetTop - 150)}px`);
-  heroCopy.style.opacity = String(Math.max(1 - z * 2.5, 0));
-  heroCopy.style.transform = `translateY(${-z * 80}px)`;
-  running = cur !== target;
-  if (running) requestAnimationFrame(heroLoop);
-};
+scenes.push({
+  target: () => clamp(scrollY / (hero.offsetHeight - innerHeight)),
+  apply: (v) => {
+    const z = clamp(v / 0.4);
+    pin.style.setProperty('--t', z.toFixed(4));
+    pin.style.setProperty('--hy', `${-(stage.offsetTop - 150)}px`);
+    film(pin, (v - 0.45) / 0.5);
+    heroCopy.style.opacity = String(Math.max(1 - z * 2.5, 0));
+    heroCopy.style.transform = `translateY(${-z * 80}px)`;
+  },
+});
+// feature sections: pinned on desktop; 0–.3 phone rises and zooms in, .35–.9 screens slide by
 const panels = $$('.panel');
-let ticking = false;
-const frame = () => {
-  ticking = false;
-  const vh = innerHeight;
-  if (!running) { running = true; heroLoop(); }
-  for (const el of panels) {
-    const r = el.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > vh) continue;
-    const p = (r.top + r.height / 2 - vh / 2) / vh;
-    $('.phone', el).style.setProperty('--py', `${p * 80}px`);
+$$('.feat').forEach((sec) => scenes.push({
+  target: () => {
+    const r = sec.getBoundingClientRect();
+    return clamp((innerHeight * 0.5 - r.top) / (r.height - innerHeight * 0.5));
+  },
+  apply: (v) => {
+    sec.style.setProperty('--z', smooth(clamp(v / 0.3)).toFixed(4));
+    film(sec, (v - 0.35) / 0.55);
+  },
+}));
+
+let running = false;
+const tick = () => {
+  running = false;
+  for (const s of scenes) {
+    const t = s.target();
+    if (t === s.cur) continue;
+    s.cur += (t - s.cur) * 0.08;
+    if (Math.abs(t - s.cur) < 0.0004) s.cur = t;
+    else running = true;
+    s.apply(s.cur);
   }
+  if (running) requestAnimationFrame(tick);
 };
+const kick = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+
 if (!reduce) {
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
-  frame();
+  scenes.forEach((s) => { s.cur = s.target(); s.apply(s.cur); });
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick);
   // phones lean toward the cursor
   if (matchMedia('(hover: hover)').matches) {
     panels.forEach((el) => {
@@ -110,10 +113,3 @@ if (!reduce) {
     });
   }
 }
-
-// each section's phone starts flipping through its screens once it is in view
-const so = new IntersectionObserver(
-  (es) => es.forEach((e) => { if (e.isIntersecting) { so.unobserve(e.target); cycle($('.screen', e.target)); } }),
-  { threshold: 0.5 },
-);
-$$('[data-scene]').forEach((el) => so.observe(el));
