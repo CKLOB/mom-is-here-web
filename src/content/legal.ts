@@ -17,7 +17,7 @@ type Doc = {
 
 // TODO(출시 전): AI Hub가 내부적으로 외부 모델 업체로 정보를 다시 넘기는지, AI Hub의 데이터 처리 방침(보관 기간·학습 사용 여부)을 확인해 위탁 업체 목록에 반영한다.
 // TODO(출시 전): 아래는 앱 안 약관 문구를 바탕으로 한 초안이다. 법무 검토 후 확정한다.
-const EFFECTIVE = '2026년 12월 23일 (초안)';
+const EFFECTIVE = '2026년 12월 24일 (초안)';
 
 export const DOCS: Record<DocKey, Doc> = {
   terms: {
