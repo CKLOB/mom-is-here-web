@@ -76,11 +76,10 @@ img { display: block; }
 .label { display: block; margin-bottom: 18px; font-size: 18px; font-weight: 600; color: var(--blue); }
 .feat h2, .cta h2 { font-size: clamp(32px, 4.2vw, 54px); font-weight: 700; line-height: 1.3; letter-spacing: -0.04em; }
 .feat .copy p { margin-top: 24px; max-width: 400px; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.7; color: var(--sub); }
-.panel { position: relative; height: 600px; overflow: hidden; border-radius: 36px; background: var(--bg2); display: flex; justify-content: center; padding-top: 64px; }
+.panel { position: relative; height: 600px; overflow: hidden; display: flex; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); justify-content: center; padding-top: 64px; }
 .panel .phone { --w: 300px; }
 
 .feat.dark { background: transparent; }
-.feat.dark .panel { background: #1c1f25; }
 
 /* cta + footer */
 .cta { padding: 160px 0; text-align: center; background: var(--bg3); }
@@ -128,7 +127,6 @@ body.night { background: #0e1014; color: #fff; }
 .night .copy p { color: #9aa3ad; }
 .night .hd.on { background: rgba(14, 16, 20, 0.8); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06); }
 .night .hd nav { color: #9aa3ad; }
-.night .feat .panel { background: #1b1e24 !important; }
 
 /* headline lines rise out of a mask */
 .mask .ln { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
@@ -204,7 +202,7 @@ body.night { background: #0e1014; color: #fff; }
   .hero { padding-top: 128px; }
   .stage { height: 520px; margin-top: 64px; }
   .hero .phone { --w: 290px; }
-  .panel { height: 520px; padding-top: 48px; border-radius: 28px; }
+  .panel { height: 520px; padding-top: 48px; }
   .panel .phone { --w: 280px; }
   .cta { padding: 112px 0; }
   .more { padding: 96px 0; }
