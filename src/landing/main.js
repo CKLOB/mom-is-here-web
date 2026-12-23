@@ -41,12 +41,10 @@ const io = new IntersectionObserver(
   (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
   { threshold: 0.15, rootMargin: '0px 0px -6% 0px' },
 );
-// hero plays on load; everything else when scrolled into view
-const heroPhone = $('.phone.intro');
+// hero copy plays on load; everything else when scrolled into view
 requestAnimationFrame(() => {
   document.body.classList.add('loaded');
   $$('.hero .rv, .hero .mask').forEach((el) => el.classList.add('in'));
-  setTimeout(() => heroPhone.classList.add('settled'), reduce ? 0 : 2100);
 });
 $$('.rv, .mask').forEach((el) => el.closest('.hero') || io.observe(el));
 
@@ -55,18 +53,26 @@ new IntersectionObserver((es) => es.forEach((e) => document.body.classList.toggl
   rootMargin: '-45% 0px -45% 0px',
 }).observe($('#voice'));
 
-// scroll-linked motion: hero copy lifts away, phones drift inside their panels
+// scroll-linked motion: the pinned hero zooms its phone by scroll progress, phones drift inside their panels
+const hero = $('.hero');
+const pin = $('.pin');
+const stage = $('.stage');
 const heroCopy = $('.hero .wrap');
+const heroShots = $$('.hero .screen img');
+let shot = 0;
 const panels = $$('.panel');
 let ticking = false;
 const frame = () => {
   ticking = false;
   const vh = innerHeight;
-  const h = Math.min(scrollY / vh, 1);
-  heroCopy.style.opacity = String(Math.max(1 - h * 1.5, 0));
-  heroCopy.style.transform = `translateY(${-h * 70}px) scale(${1 - h * 0.06})`;
-  heroPhone.style.setProperty('--hy', `${-h * 90}px`);
-  heroPhone.style.setProperty('--hs', String(1 + h * 0.08));
+  const t = Math.min(Math.max(scrollY / (hero.offsetHeight - vh), 0), 1);
+  pin.style.setProperty('--t', t.toFixed(4));
+  pin.style.setProperty('--hy', `${-(stage.offsetTop - 150)}px`);
+  heroCopy.style.opacity = String(Math.max(1 - t * 2.5, 0));
+  heroCopy.style.transform = `translateY(${-t * 80}px)`;
+  // app screens advance with the scroll, not a timer
+  const n = Math.min(Math.floor(t * heroShots.length), heroShots.length - 1);
+  if (n !== shot) { heroShots[shot].classList.remove('on'); heroShots[n].classList.add('on'); shot = n; }
   for (const el of panels) {
     const r = el.getBoundingClientRect();
     if (r.bottom < 0 || r.top > vh) continue;
@@ -97,4 +103,3 @@ const so = new IntersectionObserver(
   { threshold: 0.5 },
 );
 $$('[data-scene]').forEach((el) => so.observe(el));
-setTimeout(() => cycle($('.hero .screen'), 3200), reduce ? 0 : 2600);
