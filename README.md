@@ -30,5 +30,5 @@ Framework Preset: Vite, Build `npm run build`, Output `dist`.
 
 ## 출시 전 TODO
 
-- 스토어 URL 버튼 (`src/pages/home.tsx`)
+- Google Play 버튼 링크 (`index.html`, 출시 후)
 - 개인정보 위탁 업체·책임자 문의처 (`src/content/legal.ts`)
