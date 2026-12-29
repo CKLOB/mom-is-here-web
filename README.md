@@ -14,6 +14,8 @@ npm run build    # 타입 검사 + 빌드 (dist/)
 | --- | --- |
 | `/` | 소개 |
 | `/terms` `/privacy` `/ai-notice` | 약관 (문구는 `src/content/legal.ts`, 출시 전 법무 검토 필요) |
+| `/jp` | 부스용 일본어 소개 화면. 9초마다 자동으로 넘어가고, 클릭·방향키로도 넘긴다 |
+| `/v` | 부스용 홍보 영상 무한 반복 (`public/ommawatda-film.mp4`) |
 
 ## 초대 링크 (유니버설 링크)
 

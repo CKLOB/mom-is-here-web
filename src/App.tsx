@@ -6,6 +6,8 @@ import { Legal } from './pages/legal';
 import { NotFound } from './pages/not-found';
 
 const StartPage = lazy(() => import('./start/start-page').then((m) => ({ default: m.StartPage })));
+const JpPage = lazy(() => import('./booth/jp-page').then((m) => ({ default: m.JpPage })));
+const FilmPage = lazy(() => import('./booth/film-page').then((m) => ({ default: m.FilmPage })));
 
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -39,6 +41,22 @@ export function App() {
         element={
           <Suspense fallback={null}>
             <StartPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/jp"
+        element={
+          <Suspense fallback={null}>
+            <JpPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/v"
+        element={
+          <Suspense fallback={null}>
+            <FilmPage />
           </Suspense>
         }
       />
