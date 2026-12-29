@@ -1,0 +1,50 @@
+.film { position: fixed; inset: 0; background: #000; cursor: none; }
+.film video { width: 100%; height: 100%; object-fit: contain; }
+
+.jp { --ease: cubic-bezier(0.16, 1, 0.3, 1); position: fixed; inset: 0; overflow: hidden; background: #fff; color: #191f28; font-family: 'Pretendard JP Variable', 'Pretendard JP', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', sans-serif; font-size: min(1vw, 1.7778vh); word-break: keep-all; user-select: none; transition: background-color 0.8s var(--ease), color 0.8s var(--ease); }
+.jp.on-blue { background: #3182f6; color: #fff; }
+.jp.on-sky { background: #e8f3ff; }
+.jp header { position: absolute; z-index: 2; display: flex; align-items: center; gap: 0.5em; font-weight: 700; }
+.jp header { font-size: 1.6em; left: 3.75em; top: 2em; }
+.jp header img { width: 1.7em; height: 1.7em; border-radius: 0.45em; }
+
+.jp section { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 9em; opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0s 0.5s; }
+.jp section.on { opacity: 1; visibility: visible; transition: opacity 0.7s 0.2s; }
+.jp-copy { width: 46em; }
+.jp h1, .jp h2 { font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; white-space: nowrap; }
+.jp h1 { font-size: 5.4em; }
+.jp h2 { font-size: 4.7em; }
+.jp em { font-style: normal; color: #3182f6; }
+.jp p { margin-top: 1.3em; font-size: 1.85em; font-weight: 500; line-height: 1.7; color: #4e5968; white-space: nowrap; }
+.jp .jp-copy small { display: block; margin-top: 1.2em; font-size: 1.35em; color: #6b7684; white-space: nowrap; }
+.jp.on-blue p { color: #fff; }
+.jp-mom { width: 25em; }
+.jp section.on .jp-mom { animation: jp-sway 4.8s ease-in-out infinite; }
+@keyframes jp-sway { 50% { transform: translateY(-0.8em) rotate(-3deg); } }
+
+.jp-copy > *, .jp-phone { transform: translateY(3em); transition: transform 1.2s var(--ease); }
+.jp section.on .jp-copy > *, .jp section.on .jp-phone { transform: none; }
+.jp-phone { width: 22.4em; padding: 0.65em; border-radius: 3.7em; background: #060607; box-shadow: 0 0 0 0.18em #b4b9c0, 0 3em 5em -2em rgba(25, 31, 40, 0.4); }
+.jp-screen { position: relative; aspect-ratio: 402 / 865; overflow: hidden; border-radius: 3.1em; background: #f2f4f6; }
+.jp-screen > i { position: absolute; z-index: 3; left: 50%; top: 0.65em; width: 6.2em; height: 1.8em; border-radius: 1em; background: #000; transform: translateX(-50%); }
+.jp-shot { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; background: #f2f4f6; color: #191f28; }
+.jp-shot.call { background: #3182f6; color: #fff; }
+.jp-shot b { position: absolute; left: 2em; top: 0.75em; font-size: 1.05em; font-weight: 600; }
+.jp-shot img { width: 100%; }
+.jp-shot + .jp-shot { opacity: 0; }
+.jp section.on .jp-shot + .jp-shot { animation: jp-swap 0.6s 4s both; }
+@keyframes jp-swap { from { opacity: 0; } to { opacity: 1; } }
+
+.jp footer { position: absolute; left: 0; right: 0; bottom: 2.4em; display: flex; justify-content: center; gap: 0.6em; }
+.jp footer span { width: 0.6em; height: 0.6em; border-radius: 1em; background: currentColor; opacity: 0.25; transition: width 0.5s var(--ease), opacity 0.5s; }
+.jp footer span.on { width: 2em; opacity: 1; }
+
+@media (max-aspect-ratio: 1/1) {
+  .jp { font-size: min(1.9vw, 1.06vh); }
+  .jp section { flex-direction: column; gap: 4em; padding-top: 4em; }
+  .jp-copy { width: auto; text-align: center; }
+  .jp h1, .jp h2 { font-size: 4.4em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jp *, .jp section.on .jp-mom { transition: none; animation-duration: 0.01s; animation-iteration-count: 1; }
+}
