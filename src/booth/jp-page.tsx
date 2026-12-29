@@ -5,7 +5,7 @@ import { useWakeLock } from './use-wake-lock';
 
 const FONT =
   'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css';
-const SCENE_MS = 9000;
+const SCENE_MS = 5000;
 
 type Shot = { src: string; alt: string; call?: boolean };
 type Scene = { key: string; tone: 'blue' | 'white' | 'sky'; body: ReactNode; shots?: Shot[] };
